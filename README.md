@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero-overview.svg" width="100%" alt="DrugPerturb evaluation pipeline. On Tahoe-100M v6 responders, direction accuracy was 0.8226 for chemCPA and 0.8217 for the plate-anchored training mean." />
+  <img src="docs/assets/hero-overview.svg" width="100%" alt="DrugPerturb predicts gene response directions for held-out drugs. On Tahoe-100M v6 responders, chemCPA scored 0.8226 and the plate mean scored 0.8217. The paired gain was +0.0010 (95% CI −0.0007 to +0.0039)." />
 </p>
 
 <p align="center">
