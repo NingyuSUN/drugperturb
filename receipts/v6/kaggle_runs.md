@@ -67,7 +67,7 @@ python kaggle/push.py kernel v6-evaluate   # the first read of the evaluation-ha
 Kaggle allows two batch GPU sessions at a time, so the two arms ran in parallel; `dp-v6-fit-m2` waited about two and a quarter hours for the superseded version 2 session to release its slot.
 
 - **Smoke gate.** Each kernel ran a one-epoch fit per seed before any real fit, and both printed `smoke fits passed`; the seven `tests/test_v6_cellmodels.py` tests passed in both GPU environments and in the seal's CPU environment.
-- **Every fit stopped on patience**, none on the epoch ceiling or the 60-minute budget. Per-seed records and training histories are in [fits/](fits/), the per-seed logs in [fits/logs/](fits/logs/).
+- **Every fit stopped on patience**, none on the epoch ceiling or the 60-minute budget. The public [fit records and training histories](fits/) cover each seed.
 - **Test blindness.** Every one of the 20 fit records carries `test_outcomes_loaded: false` and `evaluation_half_test_delta_loaded: false`; the seal refuses a fit that does not.
 - **Descriptor gate.** Passed without an override; the largest scaled descriptor is 14.2 standard deviations against a limit of 1000.
 
