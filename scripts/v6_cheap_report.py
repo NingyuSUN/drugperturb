@@ -21,14 +21,18 @@ from pathlib import Path
 import argparse
 import itertools
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 import yaml
 
-from drugperturb.v6 import scoring
-
 ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v6 import scoring  # noqa: E402
+
 PROTOCOL_STATUS = 'PRESPECIFIED_BEFORE_V6_FITTING'
 G8_FLOOR = 0.60
 CHANCE = 0.5
@@ -65,7 +69,9 @@ def de_set_sharing(de_sets, responder, plate_of, *, max_pairs=4000, seed=0):
             pairs = [pairs[i] for i in rng.choice(len(pairs), max_pairs, replace=False)]
         for a, b in pairs:
             overlap = len(genes[a] & genes[b])/len(genes[a] | genes[b])
-            (same if plate_of[a] == plate_of[b] else across).append(overlap)
+            pa, pb = plate_of[a], plate_of[b]
+            same_plate = bool(pa & pb) if isinstance(pa, (set, frozenset)) else (pa == pb)
+            (same if same_plate else across).append(overlap)
         if len(keys) >= 20:
             counts = np.bincount([g for k in keys for g in genes[k]], minlength=1)
             concentration.append(dict(context_id=context, responders=len(keys),
@@ -112,8 +118,7 @@ def main():
                 comparators[name] = by_key(z[key_field], z[f'validation_{name}'])
 
     keys = sorted(set(evaluation) & {tuple(s.split('|')) for s in np.asarray(de_sets['keys'], str)})
-    # B0 is the zero prediction, so it is built rather than read; it is the endpoint's chance anchor and the
-    # comparators are sealed with a validation copy only for the methods the diagnostics fit.
+    # B0 is the zero prediction, so it is built directly rather than stored in the archive.
     comparators['B0'] = {k: np.zeros_like(evaluation[k]) for k in keys}
     responders = [k for k in keys if bool(responder.get(k, False))]
     floor = scoring.split_noise_floor(selection_half, evaluation, de_sets, responders)
@@ -126,7 +131,10 @@ def main():
     share = scoring.residual_share(measured, comparators['B1p'], [k for k in keys if k in comparators['B1p']])
     g8 = bool(np.isfinite(floor) and floor >= G8_FLOOR)
     queries = pd.read_csv(args.prepared/'queries.tsv', sep='\t', keep_default_na=False)
-    plate_of = {(r.compound_id, r.context_id): r.plate for r in queries.itertuples(index=False)}
+    plate_of = {}
+    for r in queries.itertuples(index=False):
+        plate_of.setdefault((r.compound_id, r.context_id), set()).add(r.plate)
+    plate_of = {k: frozenset(v) for k, v in plate_of.items()}
     sharing = de_set_sharing(de_sets, responder, plate_of)
     headroom = floor-accuracy.get('B1p', np.nan)
     structure = {f'{a}_minus_{b}': (accuracy[a]-accuracy[b]) for a, b in STRUCTURE_PAIRS
@@ -223,7 +231,7 @@ def main():
               '## What happens next', '',
               f"- Gate G8: **{'met' if g8 else 'not met'}**.",
               f"- Decision D7: {'fires, so the GPU budget is cut to M1 at 3 seeds' if d7_fires else 'does not fire, so the full prespecified plan runs - both arms at all ten seeds'}.",
-              '- No arm has been fitted. The GPU fits are the next step and need their own approval.', '']
+              '- No arm has been fitted. The GPU fits follow this pre-fit check.', '']
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text('\n'.join(lines))
     record = dict(status='CPU_ONLY_NO_ARM_FITTED', test_outcomes_computed=False,

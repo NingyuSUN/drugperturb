@@ -9,16 +9,21 @@
   "jobs": [
     [
       "op3",
-      "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared",
-      "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/sealed"
+      "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared",
+      "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/sealed"
     ],
     [
       "sciplex_Q2",
-      "/kaggle/input/notebooks/ningyusunny/dp-v3-prepare/prepared",
-      "/kaggle/input/notebooks/ningyusunny/dp-v3-prepare/sealed"
+      "/kaggle/input/notebooks/<kaggle-account>/dp-v3-prepare/prepared",
+      "/kaggle/input/notebooks/<kaggle-account>/dp-v3-prepare/sealed"
     ]
   ],
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v4-code/drugperturb-src.archive",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v4-code/drugperturb-src.archive",
   "code_archive_sha256": "281266f3e3449892c563a4be25f3a57b0a4da020dbaa0973a21ee78e3a86e736",
-  "written_utc": "2026-10-20T04:15:44.226078+00:00"
+  "written_utc": "2026-10-20T04:15:44.226078+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "ee371d4e379ff83bacfc5f22a368c40560dd0467ee4d36578886338d877c9b4b",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

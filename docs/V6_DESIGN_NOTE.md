@@ -1,8 +1,8 @@
 # DrugPerturb v6: design note
 
-**Status: prespecified on 2026-10-26, before any extraction and any fit.** The protocol is [protocol_v6.yaml](../configs/protocol_v6.yaml), committed with `manifests/v6/` and [receipts/v6/design_audit.json](../receipts/v6/design_audit.json). Nothing has been extracted or fitted, and no expression value, expression summary or compound-sample cell count of any v6 cell line has been read. Changes from here on are amendments.
+**Status: prespecified on 2026-10-26, before any extraction and any fit; executed on 2026-10-26–2026-10-27 ([report](../reports/v6/report.md)).** The protocol is [protocol_v6.yaml](../configs/protocol_v6.yaml), committed with `manifests/v6/` and [receipts/v6/design_audit.json](../receipts/v6/design_audit.json). At commit time, nothing had been extracted or fitted, and no expression value, expression summary or compound-sample cell count of any v6 cell line had been read. Later changes are logged as amendments in `protocol_v6.yaml`.
 
-**Decisions.** You chose D1 — change the endpoint — and then the draft defaults for D2–D10. The primary endpoint is the **direction of change on each compound's own differentially expressed genes**. The residual target of the first draft stays in the study as arm M2 and endpoint S4, so its question still gets answered, at a secondary level.
+**Decisions.** D1 changed the primary endpoint to the **direction of change on each compound's own differentially expressed genes**, and D2–D10 kept the draft defaults. The residual target of the first draft stays in the study as arm M2 and endpoint S4, so its question still gets answered, at a secondary level.
 
 ## Why the endpoint was the problem
 
@@ -116,7 +116,7 @@ The audit read only `manifests/v5/cell_lines.tsv` and `manifests/v5/vehicle_unit
 
 **Two things about this draw are worth stating plainly.**
 
-**The organ spread is narrower than v5's** — 5 distinct organs against 7, with 7 of the 10 lines pancreas or lung. That is what the prespecified random rule produced. **It was not redrawn**, because redrawing a seeded draw because its spread looks unlucky is design tuning, and the rule was fixed before the draw was run. The cost is a narrower basis for any claim about generalization across tissues, and it is reported with the result. If you would rather have an organ-stratified rule, that is an amendment — legitimate while no expression value has been read, and recorded as a rule changed after seeing a draw.
+**The organ spread is narrower than v5's** — 5 distinct organs against 7, with 7 of the 10 lines pancreas or lung. That is what the prespecified random rule produced. **It was not redrawn**, because redrawing a seeded draw because its spread looks unlucky is design tuning, and the rule was fixed before the draw was run. The cost is a narrower basis for any claim about generalization across tissues, and it is reported with the result. Changing to an organ-stratified rule would require a formal protocol amendment prior to reading any expression value.
 
 **NCI-H661 is a small-vehicle line** (median 224 cells, against 2,591–6,892 for the other nine), and one of its 14 vehicle units holds 114 cells, just under the 120 the split gate needs. In v5, the small-vehicle line SW 1088 was exactly where chemCPA's apparent pooled gain came from. Having one here is informative rather than unfortunate — S6 and the per-line analysis test that explanation again on new data — but every pooled estimate is now reported with and without NCI-H661 as a prespecified sensitivity.
 
@@ -130,17 +130,16 @@ The audit read only `manifests/v5/cell_lines.tsv` and `manifests/v5/vehicle_unit
 
 **Cheap first.** Extraction, preparation, D(q), the responder gate, the split noise floor and every comparator are CPU-only, and they settle S3 before any GPU time is spent.
 
-## Next steps
+## Execution sequence (completed; see [kaggle_runs.md](../receipts/v6/kaggle_runs.md))
 
-**Done on 2026-10-26:** the decisions, the design audit and its draw, and the commit of the protocol (status `PRESPECIFIED_BEFORE_V6_FITTING`) with `manifests/v6/`.
+**Prespecified on 2026-10-26:** the decisions, the design audit and its draw, and the commit of `protocol_v6.yaml` (status `PRESPECIFIED_BEFORE_V6_FITTING`) with `manifests/v6/`.
 
-**Still to do, in order:**
+**Stage order:**
 
-1. **Your approval for the Kaggle jobs.** Nothing below has started.
-2. **Extraction** (CPU): v5's extraction code with the v6 line list, plus recording the S/E partition per cell. This is the one code change extraction needs.
-3. **Preparation** (CPU): the gene space, D(q) and responder status from the selection half, the residual targets, and every comparator sealed.
-4. **The cheap report**: S3, the responder fractions and the split noise floor on validation — the D7 decision point for the GPU budget, and gate G8.
-5. **Fits** (GPU), then the diagnostics and selection record, then sealing, then evaluation.
+1. **Extraction** (CPU): v5's extraction code with the v6 line list, plus recording the S/E partition per cell.
+2. **Preparation** (CPU): the gene space, D(q) and responder status from the selection half, the residual targets, and every comparator sealed.
+3. **The cheap report**: S3, the responder fractions and the split noise floor on validation — the D7 decision point for the GPU budget, and gate G8.
+4. **Fits** (GPU), then the diagnostics and selection record, then sealing, then evaluation.
 
 ## What this study can and cannot show
 

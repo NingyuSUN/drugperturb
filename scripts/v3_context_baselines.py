@@ -8,6 +8,7 @@ validation compounds), mirroring v1 M1. Test outcomes are never read.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import yaml
@@ -16,10 +17,13 @@ from sklearn.decomposition import PCA
 from sklearn.linear_model import Ridge
 from sklearn.preprocessing import StandardScaler
 
-from drugperturb.chemistry import morgan_fingerprint
-from drugperturb.response import baseline_predictions
-from drugperturb.v3 import runner
-from drugperturb.v4.counterfactual import load_truth
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.chemistry import morgan_fingerprint  # noqa: E402
+from drugperturb.response import baseline_predictions  # noqa: E402
+from drugperturb.v3 import runner  # noqa: E402
+from drugperturb.v4.counterfactual import load_truth  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ALPHAS = [float(a) for a in yaml.safe_load((ROOT/'configs/protocol_v3.yaml').read_text())['simple_context_baselines']['ridge_alphas']]

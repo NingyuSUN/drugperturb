@@ -131,9 +131,11 @@ chemCPA on the residual over the plate mean rather than on the raw response is w
 of about −0.007 with the real one, so "predict the residual" converged on "predict no residual".
 
 **A ceiling, measured rather than assumed.** v6's split-measurement design makes the measurement's accuracy
-against itself computable: 0.8232 on validation. The plate-anchored mean reaches 0.8217 on the test half.
-A perfect model therefore has roughly 0.0015 of room above a no-chemistry baseline on this endpoint. The
-null is not a statement about the models alone; the question as posed has almost no headroom left.
+against itself computable: 0.8232 on validation responders, where the plate-anchored mean already reaches
+0.8190 (and 0.8217 key-weighted across test responders, 0.8125 macro-averaged across the 27 qualifying test
+contexts). On the same validation split, a perfect model therefore has 0.0042 of room above a no-chemistry
+baseline on this endpoint. The null is not a statement about the models alone; the question as posed has
+almost no headroom left.
 
 **The one thing a model does add is magnitude, not direction.** v6's secondary endpoint on restricted RMSE
 is the single place in six versions where a chemCPA arm beats the strongest baseline with an interval

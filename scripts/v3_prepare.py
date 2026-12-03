@@ -9,15 +9,19 @@ contexts, and strict deltas for training and validation compounds.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from drugperturb.context_qc import qualify_contexts
-from drugperturb.transfer_v2 import alternate_controls, measured_responses, required_wells
-from drugperturb.v3.cells import assign_roles, build_model_archive, read_cell_export, save_model_archive
-from drugperturb.v3.runner import sha256
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.context_qc import qualify_contexts  # noqa: E402
+from drugperturb.transfer_v2 import alternate_controls, measured_responses, required_wells  # noqa: E402
+from drugperturb.v3.cells import assign_roles, build_model_archive, read_cell_export, save_model_archive  # noqa: E402
+from drugperturb.v3.runner import sha256  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CELL_TYPES = ['A549', 'K562', 'MCF7']

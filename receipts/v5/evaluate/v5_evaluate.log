@@ -1,5 +1,5 @@
 # started 2026-10-23T10:49:03.604578+00:00
-# /tmp/venvs/core/bin/python scripts/v5_evaluate.py --extraction-root /kaggle/input/notebooks/ningyusunny/dp-v5-extract/extraction --prepared /kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared --sealed-root /kaggle/input/notebooks/ningyusunny/dp-v5-seal/sealed /kaggle/input/notebooks/ningyusunny/dp-v5-prepare/sealed --output-root /kaggle/working/evaluation
+# /tmp/venvs/core/bin/python scripts/v5_evaluate.py --extraction-root /kaggle/input/notebooks/<kaggle-account>/dp-v5-extract/extraction --prepared /kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared --sealed-root /kaggle/input/notebooks/<kaggle-account>/dp-v5-seal/sealed /kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/sealed --output-root /kaggle/working/evaluation
 {
   "primary_arms": [
     "I2_counterfactual_pseudobulk"

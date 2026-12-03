@@ -13,12 +13,16 @@ uses chemical structure beats its own reference.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 PROTOCOL_STATUS = 'PRESPECIFIED_BEFORE_V6_FITTING'
 # Anchoring adds the same term to both sides, so it cancels in these differences; M1a against B1a is an
 # endpoint (S3) and is estimated in the evaluation, not here.

@@ -13,55 +13,55 @@
       "sha256": "c50b1162fc63b5b0f4064449df0b43258a2f1521e3bd012a50d7d6fd3299459d"
     },
     "model_cells": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/model_cells.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/model_cells.npz",
       "sha256": "7213a0879d29587402949d8d26beb080a3a36c90391d22b8586ffae6e32d22f9"
     },
     "queries": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/queries.tsv",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/queries.tsv",
       "sha256": "57ca5f4a5ae5a44d0a1509b7ae9f6a3665e9d0077cd35b52580086c48c66989b"
     },
     "validation_truth": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/validation_truth.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/validation_truth.npz",
       "sha256": "cbd5436ef29d6fc4f8010fa667314f985a645903179a1010fd93a0e7aa8241e0"
     },
     "fit_s42": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s42.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s42.npz",
       "sha256": "80756d3ae4a3f8c75902db9dbf0b23c04380d770fab38a70c0d91b6d95689f39"
     },
     "fit_s123": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s123.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s123.npz",
       "sha256": "bc4de8b9c53f10951fa833316566e3f88e68fd5a8336452c2fa312fa3c6be07c"
     },
     "fit_s2026": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2026.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2026.npz",
       "sha256": "bdd6d0186d5bc41421090b8dc067dcd825bbec36b9dc4f77f3710a0795502adb"
     },
     "fit_s2027": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2027.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2027.npz",
       "sha256": "bf4d83324eae3c430cf1cb03e48b67f4b80e2117da8add3d3978848a3ead130b"
     },
     "fit_s2028": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2028.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2028.npz",
       "sha256": "ebda434d6d77505d62ba1a12b39bd516879d7b4c311a7ebc09bcc62d6d00d642"
     },
     "fit_s2029": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2029.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2029.npz",
       "sha256": "93da03e40eee3f210d50bfc108f140f4b27c7a1bdac9b7c9ab6129165a2bd89d"
     },
     "fit_s2030": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2030.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2030.npz",
       "sha256": "766e853b396a6b00a0c2f9ead6b5f157748d5abd93ce26bb6a8e6d3de858d03a"
     },
     "fit_s2031": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2031.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2031.npz",
       "sha256": "6dbc8197f11753a51da84b82065307c111d463dca425655d179c2b3b6168f8cb"
     },
     "fit_s2032": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2032.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/I3_nb_plus_pseudobulk_v5_s2032.npz",
       "sha256": "6e8fa7fb99475363982e5bb08c05b6eba71af18f1b638ad1375cee6a40159d91"
     },
     "fit_s2033": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2033.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/I3_nb_plus_pseudobulk_v5_s2033.npz",
       "sha256": "21f5526423b788cd0209d1045d9c310af59214acc8c1fca517081db684e03382"
     }
   },
@@ -2618,5 +2618,10 @@
       "stopped": "patience",
       "validation_rmse": 0.35783354818716084
     }
-  ]
+  ],
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "65ef532c24dd88cbed7bbd97726c78edcac1cb3b2674538f2998829ca71852c0",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

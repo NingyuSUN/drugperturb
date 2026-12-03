@@ -6,6 +6,11 @@
     "disk_tmp": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         8.0T  7.0T  1.1T  87% /",
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           0          29           0           1          30\nSwap:              0           0           0"
   },
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v3-code/drugperturb-src.archive",
-  "written_utc": "2026-10-19T07:46:11.671262+00:00"
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v3-code/drugperturb-src.archive",
+  "written_utc": "2026-10-19T07:46:11.671262+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "5970635843dec95742c550e8130595093e1c337f0c3da1e30a8748a96eebbed6",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

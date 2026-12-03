@@ -27,7 +27,10 @@ import pandas as pd
 import torch
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from v4_fit import arm_spec  # noqa: E402
 from drugperturb.v3 import runner as v3_runner  # noqa: E402
 from drugperturb.v3.cells import load_model_archive  # noqa: E402
@@ -35,11 +38,10 @@ from drugperturb.v3.descriptors import NOISE_STD_TOLERANCE, VEHICLE_ID, compound
 from drugperturb.v3.pseudobulk import normalize_counts  # noqa: E402
 from drugperturb.v4 import chemcpa_v4, diagnostics  # noqa: E402
 from drugperturb.v4.counterfactual import load_truth  # noqa: E402
-from drugperturb.v5 import chemcpa as v5_chemcpa, counterfactual  # noqa: E402
-from drugperturb.v6 import scoring  # noqa: E402
+from drugperturb.v5 import baselines as v5_baselines, chemcpa as v5_chemcpa, counterfactual  # noqa: E402
+from drugperturb.v6 import prepare as v6_prepare, scoring  # noqa: E402
 from drugperturb.v6.selection import ARMS  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL_STATUS = 'PRESPECIFIED_BEFORE_V6_FITTING'
 OBJECTIVE = 'I2_counterfactual_pseudobulk'  # both v6 arms; only the target differs
 RESIDUAL_ARM = 'M2_pseudobulk_residual'
@@ -102,7 +104,30 @@ def main():
     with np.load(args.prepared/'train_residual_targets.npz', allow_pickle=False) as z:
         residual_target = by_key(z['keys'], z['residual'])
         residual_missing = [tuple(k.split('|')) for k in np.asarray(z['fallback_keys'], str)]
-    b1p = {s: load_baseline(args.baselines, 'B1p', s) for s in ['validation', 'test']}
+        train_b1p = (by_key(z['keys'], z['reference']) if 'reference' in z.files
+                     else {k: truth['train'][k]-residual_target[k] for k in residual_target if k in truth['train']})
+    if residual_missing and (args.prepared/'train_replicate_deltas.npz').exists() and (
+            args.prepared/'vehicle_levels.npz').exists():
+        with np.load(args.prepared/'train_replicate_deltas.npz', allow_pickle=False) as z:
+            rep_table = pd.DataFrame({c: z[c].astype(str) for c in ['compound_id', 'context_id', 'replicate', 'plate']})
+            rep_delta = z['delta']
+        with np.load(args.prepared/'vehicle_levels.npz', allow_pickle=False) as z:
+            levels = dict(zip(z['vehicle_unit'].astype(str), z['level']))
+        raw_queries = read_tsv(args.prepared/'queries.tsv')
+        train_recs = {k: v for k, v in v5_baselines.records(raw_queries, 'train').items() if k in truth['train']}
+        vbar = v5_baselines.training_vehicle_means(train_recs, levels)
+        _, loo, _ = v6_prepare.leave_one_out_plate_means(rep_table, rep_delta)
+        recovered, _ = v6_prepare.training_b1p_reference(
+            raw_queries[raw_queries.split.eq('train')], residual_missing, truth['train'], loo, levels, vbar)
+        still_missing = []
+        for k in residual_missing:
+            if k in truth['train'] and recovered.get(k) is not None:
+                train_b1p[k] = recovered[k]
+                residual_target[k] = truth['train'][k]-recovered[k]
+            else:
+                still_missing.append(k)
+        residual_missing = still_missing
+    b1p = {'train': train_b1p, **{s: load_baseline(args.baselines, 'B1p', s) for s in ['validation', 'test']}}
 
     train_mask, validation_mask = counterfactual.setting_cells(obs, contexts, vehicle_contexts)
     keep = np.flatnonzero(train_mask | validation_mask)
@@ -182,14 +207,29 @@ def main():
                             counts=None, library=sub_library[train_index])
     history = pd.DataFrame(result.pop('history'))
     raw = {s: deltas(q) for s, q in queries.items()}
-    predictions = {s: (in_delta_space(contrast, s) if s != 'train' else contrast, anchored)
+    predictions = {s: (in_delta_space(contrast, s), anchored)
                    for s, (contrast, anchored) in raw.items()}
-    train_means = diagnostics.context_means(raw['train'][0])
+    train_means = diagnostics.context_means(predictions['train'][0])
     summary = {}
     for split in ['train', 'validation']:
-        against = residual_target if (residual_arm and split == 'train') else truth[split]
-        predicted = {k: v for k, v in predictions[split][0].items() if k in against}
-        summary[split] = diagnostics.summarize(predicted, {k: against[k] for k in predicted}, reference, train_means)
+        predicted = {k: v for k, v in predictions[split][0].items() if k in truth[split]}
+        summary[split] = diagnostics.summarize(predicted, {k: truth[split][k] for k in predicted},
+                                               reference, train_means)
+    residual_summary = None
+    if residual_arm:
+        zero_ref = {c: np.zeros(width) for c in contexts}
+        raw_train = {k: v for k, v in raw['train'][0].items() if k in residual_target}
+        raw_train_means = diagnostics.context_means(raw_train) if raw_train else None
+        val_res_truth = {k: truth['validation'][k]-b1p['validation'][k]
+                         for k in truth['validation'] if k in b1p['validation']}
+        raw_val = {k: v for k, v in raw['validation'][0].items() if k in val_res_truth}
+        residual_summary = {}
+        if raw_train:
+            residual_summary['train'] = diagnostics.summarize(
+                raw_train, {k: residual_target[k] for k in raw_train}, zero_ref, raw_train_means)
+        if raw_val:
+            residual_summary['validation'] = diagnostics.summarize(
+                raw_val, {k: val_res_truth[k] for k in raw_val}, zero_ref, raw_train_means)
 
     # The endpoint quantities, on validation responder keys: the arm-selection metric and residual_r.
     validation_keys = sorted(k for k in predictions['validation'][0] if k in evaluation_truth)
@@ -242,7 +282,8 @@ def main():
                   gpu=torch.cuda.get_device_name(0) if torch.cuda.is_available() else None,
                   torch=torch.__version__, cuda=torch.version.cuda, python=platform.python_version(),
                   test_outcomes_loaded=False, evaluation_half_test_delta_loaded=False,
-                  diagnostics=summary, endpoint=endpoint_summary, latent=latent,
+                  train_contrast_in_delta_space=True,
+                  diagnostics=summary, residual_diagnostics=residual_summary, endpoint=endpoint_summary, latent=latent,
                   nonfinite_validation_evaluations=len(nonfinite), **result)
     record['validation_rmse'] = summary['validation']['rmse']
     record['validation_direction_accuracy'] = endpoint_summary['validation_direction_accuracy']

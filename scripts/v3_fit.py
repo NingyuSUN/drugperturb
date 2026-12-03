@@ -9,6 +9,7 @@ from pathlib import Path
 import argparse
 import json
 import platform
+import sys
 import time
 
 import numpy as np
@@ -16,11 +17,14 @@ import pandas as pd
 import torch
 import yaml
 
-from drugperturb.v3 import runner
-from drugperturb.v3.cells import load_model_archive
-from drugperturb.v3.descriptors import VEHICLE_ID, compound_table, scaling_diagnostics
-from drugperturb.v3.pseudobulk import normalize_counts
-from drugperturb.v4.counterfactual import load_truth
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v3 import runner  # noqa: E402
+from drugperturb.v3.cells import load_model_archive  # noqa: E402
+from drugperturb.v3.descriptors import VEHICLE_ID, compound_table, scaling_diagnostics  # noqa: E402
+from drugperturb.v3.pseudobulk import normalize_counts  # noqa: E402
+from drugperturb.v4.counterfactual import load_truth  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

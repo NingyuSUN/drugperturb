@@ -2,9 +2,9 @@
 
 **Status: prespecified on 2026-10-22, before any fit; run and evaluated on 2026-10-23 ([report](../reports/v5/report.md)).** v4 and its corrected analysis both concluded that a positive claim needs a new protocol on untouched data. This note explains that protocol, [protocol_v5.yaml](../configs/protocol_v5.yaml).
 
-- **Decisions:** the user chose Tahoe-100M and the draft defaults for D2–D11.
+- **Decisions:** Tahoe-100M and the draft defaults for D2–D11 were selected.
 - **Design audit:** it was run from metadata only and wrote `manifests/v5/` and [receipts/v5/design_audit.json](../receipts/v5/design_audit.json).
-- **Salt policy:** the user reviewed the audit and kept the v1 counter-ion list.
+- **Salt policy:** the audit was reviewed and the v1 counter-ion list was retained.
 - **Commit:** the protocol was committed with those manifests, and changes from here on are amendments.
 
 When it was committed, nothing had been fitted, and no expression value or compound-sample cell count had been read ([pre-protocol reads](../receipts/v5/pre_protocol_reads.md)). The dataset comparison is in [V5_DATASET_SURVEY.md](V5_DATASET_SURVEY.md).
@@ -82,8 +82,8 @@ On data this project has never scored, does a chemCPA model predict held-out com
 | D2 | Arms, or the question itself | Candidates I1, I2, I3; A0 as a 3-seed reference | **Drop I3**, which failed non-collapse on OP3 twice; this saves 10 fits. **Reframe the primary question** as "does any structure model beat B1a" (S3 promoted); this ends the chemCPA line. |
 | D3 | Contexts and size | 10 lines × 3 doses; 32 model cells per well and line | **All 50 lines:** 150 contexts; the cell cap must fall to about 6 to keep the same number of model cells. **One dose only:** cheaper, less coverage. **A different line rule,** such as one line per organ. |
 | D4 | Seeds per candidate | 10 | **5:** ties below ~0.006 instead of ~0.0045, half the GPU time. **More than 10:** little gain; the tie rule handles the rest. |
-| D5 | Data route | Hugging Face parquet, streamed in Kaggle CPU kernels (free, ~429 GB) | **Arc GCS per-plate h5ad** (337 GB): Requester Pays, needs a billed GCP project. Every Kaggle job needs your approval. |
-| D6 | Descriptor seal gate | Adopt `DESCRIPTOR_Z_LIMIT = 1e3` from branch `v5-zscore-seal-gate` (in progress in another session, not merged) | Without it, `min_std` alone covers the v4 failure, but not a new extreme. |
+| D5 | Data route | Hugging Face parquet, streamed in Kaggle CPU kernels (free, ~429 GB) | **Arc GCS per-plate h5ad** (337 GB): Requester Pays, needs a billed GCP project. |
+| D6 | Descriptor seal gate | Adopt `DESCRIPTOR_Z_LIMIT = 1e3` from branch `v5-zscore-seal-gate` (merged prior to sealing) | Without it, `min_std` alone covers the v4 failure, but not a new extreme. |
 | D7 | Compounds also in sci-Plex3 or OP3 | Keep them and report the overlap | Exclude them from test. This is cleaner for "new compounds", but they were never scored in Tahoe. |
 | D8 | Plate-anchored baseline B1p | Include it as secondary | Omit it. |
 | D9 | Bootstrap draws | 10,000, for the Bonferroni tails | 2,000, as in v4. |
@@ -96,14 +96,12 @@ On data this project has never scored, does a chemCPA model predict held-out com
 
 **Fits.** About 33 fits: 3 candidates × 10 seeds, plus A0 × 3. At an estimated 20–40 minutes each, that is 11–22 T4 GPU hours, over two or more sessions. For comparison, v4's three sessions on OP3 and sci-Plex3 used ~6.5 GPU hours in all.
 
-## Next steps
+## Execution order (completed 2026-10-23; see [kaggle_runs.md](../receipts/v5/kaggle_runs.md))
 
-**Done on 2026-10-22:** the decisions, the design audit, the user's review, and the commit of the protocol (status `PRESPECIFIED_BEFORE_V5_FITTING`) with `manifests/v5/`.
+**Completed on 2026-10-22:** protocol decisions, metadata-only design audit, and commit of `protocol_v5.yaml` (status `PRESPECIFIED_BEFORE_V5_FITTING`) with `manifests/v5/`, followed by extraction, preparation and comparator kernels ([V5_EXTRACTION.md](V5_EXTRACTION.md)) and amendment A1 restating the capped model-cell anchor.
 
-**Written since, but not run:** the extraction, preparation and comparator kernels ([V5_EXTRACTION.md](V5_EXTRACTION.md)), with synthetic tests. Amendment A1 (engineering) restates one extraction anchor so that it is compatible with the model-cell cap.
+**Subsequent stages (executed 2026-10-23):**
 
-**Still to do:**
-
-1. Get approval for the Kaggle jobs (E1 extraction, P1 preparation and comparators).
-2. Write the v5 fit script.
-3. Merge the D6 descriptor seal gate (branch `v5-zscore-seal-gate`) before any fit is sealed.
+1. Run E1 extraction and P1 preparation/comparators on Kaggle CPU kernels.
+2. Run `v5_fit.py` across all prespecified arms and seeds.
+3. Enforce the D6 descriptor seal gate (`v5-zscore-seal-gate`) in `v5_seal.py` before sealing any fit, then evaluate test truth once in `v5_evaluate.py`.

@@ -22,7 +22,9 @@ import pandas as pd
 import torch
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from v4_fit import arm_spec  # noqa: E402
 from drugperturb.v3 import runner as v3_runner  # noqa: E402
 from drugperturb.v3.cells import load_model_archive  # noqa: E402

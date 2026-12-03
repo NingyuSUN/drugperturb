@@ -7,9 +7,14 @@
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           0          24           0           6          30\nSwap:              0           0           0"
   },
   "extraction_roots": [
-    "/kaggle/input/notebooks/ningyusunny/dp-v6-extract/extraction"
+    "/kaggle/input/notebooks/<kaggle-account>/dp-v6-extract/extraction"
   ],
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v6-code/drugperturb-src.archive",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v6-code/drugperturb-src.archive",
   "code_archive_sha256": "997c38856e4c7aeb7cb70d6e4c714f82a9a32501939d53a21e76fb171f0932ee",
-  "written_utc": "2026-10-26T16:25:25.115114+00:00"
+  "written_utc": "2026-10-26T16:25:25.115114+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "7420f5c332de294d1f146b7d6af1ca7f8d7710c84667d014b9f94a3ec5f1e73e",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

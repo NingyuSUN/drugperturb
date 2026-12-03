@@ -7,7 +7,7 @@
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           1          25           0           4          29\nSwap:              0           0           0"
   },
   "R": "Rscript (R) version 4.3.1 (2023-06-16)",
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v3-code/drugperturb-src.archive",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v3-code/drugperturb-src.archive",
   "code_archive_sha256": "4ab53872db0d40548e9f495998af2ba5cc9d917ff3f552510765aae9c24e59d7",
   "downloads": [
     {
@@ -26,5 +26,10 @@
       "sha256": "1e5d0763b3a4c262fedd8fd38c0f8389ef3f71bd268fa0f84da5802c4cda7990"
     }
   ],
-  "written_utc": "2026-10-19T00:27:16.047707+00:00"
+  "written_utc": "2026-10-19T00:27:16.047707+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "9e162ab64b6756d65d4dc118010d23f26aa3f73845bb0e58228457e83750006f",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

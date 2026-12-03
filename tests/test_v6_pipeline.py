@@ -232,8 +232,8 @@ def test_sealed_comparators_cover_delta_and_residual_space(runs):
     archive = npz(runs['two'].parent/'sealed'/'baselines_v6_predictions.npz')
     for method in ['B0', 'B1c', 'B2c', 'M1c', 'B1a', 'M1a', 'B1p', 'B1r', 'B2r', 'M1r', 'M1r_unscaled']:
         assert method in archive, f'{method} must be sealed'
-    # The diagnostics need a validation prediction from every method that has one; B0 and B2c have none, as in v5.
-    for method in ['B1c', 'M1c', 'B1a', 'M1a', 'B1p', 'B1r', 'B2r', 'M1r']:
+    # Validation predictions are sealed for every fitted comparator (including B2c for D7); B0 is identically zero.
+    for method in ['B1c', 'B2c', 'M1c', 'B1a', 'M1a', 'B1p', 'B1r', 'B2r', 'M1r']:
         assert f'validation_{method}' in archive, f'validation_{method} must be sealed'
     assert np.abs(archive['B0']).max() == 0.0, 'B0 is the zero prediction'
     assert len(archive['keys']) == len(archive['B1p'])

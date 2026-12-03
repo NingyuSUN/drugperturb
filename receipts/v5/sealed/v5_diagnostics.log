@@ -1,5 +1,5 @@
 # started 2026-10-23T10:27:24.862544+00:00
-# /tmp/venvs/cellmodels/bin/python scripts/v5_diagnostics_report.py --sealed-root /kaggle/working/sealed /kaggle/input/notebooks/ningyusunny/dp-v5-prepare/sealed --prepared /kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared --output-root /kaggle/working/diagnostics
+# /tmp/venvs/cellmodels/bin/python scripts/v5_diagnostics_report.py --sealed-root /kaggle/working/sealed /kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/sealed --prepared /kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared --output-root /kaggle/working/diagnostics
                          arm      split  effect_size_ratio  mean_gene_pearson_r  compound_specific_r   rmse  rmse_zero  r_vs_B1a  latent_latent_ratio non_collapsed  mean_seed_validation_rmse
                          B1c validation             1.0000               0.4067                  NaN 0.3476     0.3740    0.3544                  NaN          True                        NaN
                          M1c validation             1.0010               0.4086                  NaN 0.3471     0.3740    0.3560                  NaN          True                        NaN

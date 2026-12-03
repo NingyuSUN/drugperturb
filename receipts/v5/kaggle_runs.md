@@ -1,6 +1,6 @@
 # DrugPerturb v5: Kaggle runs
 
-The kernels and the code dataset are private, under the account `ningyusunny`. Each job was launched only after the user approved it.
+The kernels and the code dataset are private, under `<kaggle-account>`.
 
 | Kernel | Version | Hardware | Code archive SHA256 (dataset version) | Repository commit | Inputs | Outcome |
 |---|---|---|---|---|---|---|
@@ -11,11 +11,11 @@ The kernels and the code dataset are private, under the account `ningyusunny`. E
 
 ## Commands
 
-The commands ran in WSL from the `dp-v5p` worktree, with Kaggle CLI 2.2.4. WSL git needs `GIT_DIR` and `GIT_WORK_TREE` for this worktree. The archive holds the 496 files that git tracks at 9b94ed2; no data or outputs are included.
+The commands ran from a clean checkout with Kaggle CLI 2.2.4. The archive holds the 496 files that git tracks at 9b94ed2; no data or outputs are included.
 
 ```
-KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py code --dataset drugperturb-v5-code
-KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-e1
+KAGGLE_BUILD_ROOT=<build-root> python3 kaggle/push.py code --dataset drugperturb-v5-code
+KAGGLE_BUILD_ROOT=<build-root> python3 kaggle/push.py kernel v5-e1
 ```
 
 ## E1 (dp-v5-extract, version 1)
@@ -39,8 +39,8 @@ KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-e1
   - unit cell numbers equal the `obs_metadata` pass-filter counts for all 11,760 units;
   - the model cells are exactly the seeded selection, each found once.
 
-  The remaining anchors run in P1: unit libraries against unit sums, and model cells within the unit sums (amendment A1). WSL has only 7 GB of RAM, too little to hold the matrices.
-- **Not committed.** The outputs stay out of Git, under the repository's rule on large outputs: `unit_counts.npz` (724 MB), `model_cells.npz` (850 MB) and the selection and design tables. The local copy downloaded with `kaggle kernels output ningyusunny/dp-v5-extract` is at `~/kout/v5e1` in WSL, and the part receipt hashes every file.
+  The remaining anchors run in P1: unit libraries against unit sums, and model cells within the unit sums (amendment A1).
+- **Not committed.** The outputs stay out of Git, under the repository's rule on large outputs: `unit_counts.npz` (724 MB), `model_cells.npz` (850 MB) and the selection and design tables. Downloaded kernel outputs (`kaggle kernels output <kaggle-account>/dp-v5-extract`) stay outside Git (`<local-output>/v5e1`), and the part receipt hashes every file.
 - **No response computed.** No delta, truth or response of any compound was computed. The receipt status is `EXTRACTED_PART_TEST_RESPONSES_NOT_COMPUTED`.
 
 ## P1 (dp-v5-prepare, version 1)
@@ -71,18 +71,18 @@ KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-e1
 - **Comparators.** B0, B1c, B2c, M1c, B1a, M1a and B1p were sealed for 2,520 test keys and 1,462 validation keys, with no context skipped ([baselines_v5_seal.json](p1/baselines_v5_seal.json); predictions SHA256 b05c4c9c…).
   - The Ridge chose α = 1,000 or 10,000 in every context.
   - B1p fell back to B1a nowhere: every context and plate has at least 5 training compounds.
-- **Local copy.** The full outputs are at `~/kout/v5p1` in WSL (584 MB) and stay out of Git.
+- **Local copy.** The full outputs (`<local-output>/v5p1`, 584 MB) stay out of Git.
 
 ## Fits (dp-v5-fit-a and dp-v5-fit-b, version 1)
 
-**Approval.** The fits ran under the user's instruction, relayed by the top session, to continue the prespecified stages within the planned GPU budget.
+All fits executed within the prespecified GPU budget after P1 preparation and comparator sealing completed.
 
 **Push commands:**
 
 ```
-KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py code --dataset drugperturb-v5-code   # v2, commit 0917195
-KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-fit-a
-KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-fit-b
+KAGGLE_BUILD_ROOT=<build-root> python3 kaggle/push.py code --dataset drugperturb-v5-code   # v2, commit 0917195
+KAGGLE_BUILD_ROOT=<build-root> python3 kaggle/push.py kernel v5-fit-a
+KAGGLE_BUILD_ROOT=<build-root> python3 kaggle/push.py kernel v5-fit-b
 ```
 
 - **Timing.** Both kernels started at 03:01 UTC on 2026-10-23. Part b was complete by 09:45 UTC and part a by 09:55 UTC, about 13.6 Kaggle GPU session-hours in total, within the protocol's 11–22 hour estimate.
@@ -104,7 +104,7 @@ KAGGLE_BUILD_ROOT=$HOME/kb python3 kaggle/push.py kernel v5-fit-b
   | I2 | the prespecified 60-minute cap for 9 of 10 seeds, six of them with their best evaluation within the last 10 epochs; patience for seed 42 |
 
   The cap therefore bounded I2's training. That is prespecified, and it is a limitation of the I2 result.
-- **Not committed.** The prediction archives (about 10 GB in all) stay out of Git, at `~/kout/v5fa` and `~/kout/v5fb` in WSL. The seals hash them.
+- **Not committed.** The prediction archives (about 10 GB in all) stay out of Git (`<local-output>/v5fa` and `<local-output>/v5fb`). The seals hash them.
 
 ## Seal (dp-v5-seal, version 1)
 

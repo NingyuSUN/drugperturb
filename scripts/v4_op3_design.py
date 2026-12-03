@@ -11,16 +11,20 @@ DMSO wells (vehicle cells only), which informed the count-gate feasibility note.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import h5py
 import numpy as np
 import pandas as pd
 import yaml
 
-from drugperturb.chemistry import standardize_compounds
-from drugperturb.v4.design import (CELL_CODES, DESIGN_COLUMNS, VEHICLE_NAME, build_wells, compound_records,
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.chemistry import standardize_compounds  # noqa: E402
+from drugperturb.v4.design import (CELL_CODES, DESIGN_COLUMNS, VEHICLE_NAME, build_wells, compound_records,  # noqa: E402
                                    split_by_structure_fractions)
-from drugperturb.v4.h5io import HTTPRangeFile, read_obs
+from drugperturb.v4.h5io import HTTPRangeFile, read_obs  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'manifests/v4'

@@ -12,7 +12,7 @@ import tarfile
 import threading
 
 DATASET = '__DATASET__'
-SMOKE = __SMOKE__  # max epochs for an engineering smoke run, else None
+SMOKE = None  # max epochs for an engineering smoke run, else None
 
 archive = glob.glob('/kaggle/input/**/drugperturb-src.archive', recursive=True)
 assert len(archive) == 1, archive

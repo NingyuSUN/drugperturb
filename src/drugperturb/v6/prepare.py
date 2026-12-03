@@ -181,6 +181,57 @@ def leave_one_out_plate_means(replicates, delta, *, min_compounds=B1P_MIN_COMPOU
     return means, loo, counts
 
 
+def training_b1p_reference(pairs, keys, train_truth, loo, levels, vbar):
+    """Leave-one-out B1p reference per training key, averaging across replicate plates with B1a fallback.
+
+    Matches ``drugperturb.v5.baselines.plate_anchored`` on training compounds:
+    each replicate uses its plate's leave-one-out mean ``loo[(context, plate, compound)]``
+    when at least ``B1P_MIN_COMPOUNDS`` other training compounds remain on that
+    ``(context, plate)``, and otherwise falls back to leave-one-out ``B1a``
+    (``B1c^{(-compound)} + Vbar_train - V_r``). Multi-plate keys average across
+    their replicate rows instead of being dropped.
+    """
+    frame = pairs[pairs.split.eq('train')] if 'split' in pairs.columns else pairs
+    veh_col = 'vehicle_unit' if 'vehicle_unit' in frame.columns else 'vehicle_Combo'
+    recs = {k: g[['replicate', 'plate', veh_col]].to_dict('records')
+            for k, g in frame.sort_values('replicate').groupby(['compound_id', 'context_id'], sort=True)}
+    by_context = {}
+    for key in keys:
+        if key in train_truth:
+            by_context.setdefault(key[1], []).append(key)
+    loo_b1c = {}
+    for context, ctx_keys in by_context.items():
+        if len(ctx_keys) >= 2:
+            total = np.sum([train_truth[k] for k in ctx_keys], axis=0)
+            for key in ctx_keys:
+                loo_b1c[key] = (total-train_truth[key])/(len(ctx_keys)-1)
+    reference, b1a_keys, fallback_replicates = {}, [], 0
+    for key in keys:
+        reps = recs.get(key)
+        if not reps:
+            reference[key] = None
+            continue
+        rows, used_fallback, missing = [], False, False
+        for r in reps:
+            mean = loo.get((key[1], r['plate'], key[0]))
+            if mean is None:
+                v_unit = r[veh_col]
+                if key not in loo_b1c or key[1] not in vbar or v_unit not in levels:
+                    missing = True
+                    break
+                fallback_replicates += 1
+                used_fallback = True
+                mean = loo_b1c[key]+vbar[key[1]]-levels[v_unit]
+            rows.append(mean)
+        if missing:
+            reference[key] = None
+        else:
+            reference[key] = np.mean(rows, axis=0)
+            if used_fallback:
+                b1a_keys.append(key)
+    return reference, dict(b1a_fallback_replicates=fallback_replicates, b1a_fallback_keys=b1a_keys)
+
+
 def residual_targets(keys, delta, reference):
     """Measured delta minus its reference prediction, for the keys that have one.
 

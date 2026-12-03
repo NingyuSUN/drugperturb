@@ -1,6 +1,6 @@
 # Corrected OP3 analysis: checks before any corrected fit
 
-These checks ran on 2026-10-21, after the plan ([v4_corrected_posthoc.yaml](../../configs/v4_corrected_posthoc.yaml)) and the code path were written and before any corrected fit. They were run locally in WSL: `~/venvs/dpcore` (Python 3.12.14) and `~/venvs/cellmodels` (Python 3.11.16, torch 2.5.1+cpu, descriptastorus).
+These checks ran on 2026-10-21, after the plan ([v4_corrected_posthoc.yaml](../../configs/v4_corrected_posthoc.yaml)) and the code path were written and before any corrected fit. They were run locally in isolated `dpcore` (Python 3.12.14) and `cellmodels` (Python 3.11.16, torch 2.5.1+cpu, descriptastorus) environments.
 
 ## Local copies of the v4 inputs
 

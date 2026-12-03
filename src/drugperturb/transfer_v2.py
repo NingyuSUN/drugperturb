@@ -186,7 +186,10 @@ def measured_responses(counts, qualified, pairs, ids, gene_ids):
                 a.append(treatment-normalized[row.alternate_control_Combos].mean(axis=1).to_numpy())
         strict.append(np.mean(p, axis=0))
         alternate.append(np.mean(a, axis=0) if len(a) == 2 else np.full(len(gene_ids), np.nan))
-    return np.asarray(strict), np.asarray(alternate)
+    if not strict:
+        empty = np.empty((0, len(gene_ids)), dtype=float)
+        return empty, empty.copy()
+    return np.asarray(strict, dtype=float), np.asarray(alternate, dtype=float)
 
 
 def align_predictions(sealed, ids, methods, width):
@@ -223,6 +226,8 @@ def project_sets(delta, gene_ids, members, set_ids):
 def score_predictions(truth, predictions, ids, groups, *, metric, feature_ids=None, analysis_unit='gene'):
     if metric not in ['rmse', 'mae']:
         raise ValueError('unsupported primary error metric')
+    if not len(ids):
+        return pd.DataFrame(), {}, pd.DataFrame()
     tables, summaries, feature_rows = [], {}, []
     for method, predicted in predictions.items():
         table = compound_metrics(truth, predicted, ids, groups)
@@ -349,7 +354,7 @@ def evaluate_analysis(strict, alternative, predictions, ids, groups, *, analysis
             result = contrast_summary(table, candidate, baseline, gate_met=gate)
             result.update(analysis=analysis, comparison=name, error_metric=metric)
             contrast_rows.append(result); summaries[name]['contrasts'].append(result)
-    return dict(per_compound=pd.concat(tables, ignore_index=True),
+    return dict(per_compound=pd.concat(tables, ignore_index=True) if tables else pd.DataFrame(),
         per_set=pd.concat(features, ignore_index=True) if features else pd.DataFrame(),
         contrasts=pd.DataFrame(contrast_rows), summary=summaries,
         sensitivity_compound_ids=sensitivity['compound_ids'])

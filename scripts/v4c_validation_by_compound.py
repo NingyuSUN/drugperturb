@@ -10,7 +10,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from v3_evaluate import load_sealed  # noqa: E402
 from v4_fit import ARMS, load_truth  # noqa: E402
 

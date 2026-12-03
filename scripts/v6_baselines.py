@@ -16,9 +16,10 @@ The residual comparators are fitted in a second pass, because their Ridge alpha
 and their scale factor are chosen against the VALIDATION residual, which is the
 validation delta minus B1p, and B1p is only known once the delta-space
 comparators and the vehicle levels are in hand. The scale factor is least
-squares, clipped to [0, 1]; M1r is stored with and without it, and the primary
-direction endpoint is unaffected either way because a positive factor preserves
-every sign.
+squares on validation residuals, clipped to [0, 1]; M1r (B1p + lambda * ridge)
+is stored both scaled and unscaled (lambda = 1) because shrinking the predicted
+residual before adding B1p can change the sign of the sum whenever the residual
+opposes B1p (or when lambda = 0).
 """
 from pathlib import Path
 import argparse
@@ -29,7 +30,10 @@ import numpy as np
 import pandas as pd
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 import v3_context_baselines as v3  # noqa: E402
 from drugperturb.chemistry import morgan_fingerprint  # noqa: E402
 from drugperturb.response import baseline_predictions  # noqa: E402
@@ -38,7 +42,6 @@ from drugperturb.v4.counterfactual import load_truth  # noqa: E402
 from drugperturb.v5 import baselines  # noqa: E402
 from drugperturb.v6 import prepare  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
 PROTOCOL_STATUS = 'PRESPECIFIED_BEFORE_V6_FITTING'
 RESIDUAL_METHODS = ('B1r', 'B2r', 'M1r')
 
@@ -87,11 +90,14 @@ def main():
     with np.load(p/'train_residual_targets.npz', allow_pickle=False) as z:
         residual_of = {tuple(k.split('|')): r for k, r in zip(z['keys'].astype(str), z['residual'])}
         residual_fallbacks = [tuple(k.split('|')) for k in z['fallback_keys'].astype(str)]
+        b1a_fallback_replicates = int(z['b1a_fallback_replicates']) if 'b1a_fallback_replicates' in z.files else 0
+        b1a_fallback_keys = ([tuple(k.split('|')) for k in z['b1a_fallback_keys'].astype(str)]
+                             if 'b1a_fallback_keys' in z.files else [])
 
     # Pass 1: the delta-space comparators, exactly as v5 computes them.
     tests = queries[queries.split.eq('test')]
     test_pred = {m: {} for m in ['B0', 'B1c', 'B2c', 'M1c']}
-    val_pred = {m: {} for m in ['B1c', 'M1c']}
+    val_pred = {m: {} for m in ['B1c', 'B2c', 'M1c']}
     members, selection, skipped = {}, {}, {}
     for context in contexts:
         t_ids = sorted(c for c, x in train if x == context)
@@ -115,15 +121,30 @@ def main():
             for method, source in [('B0', simple['B0']), ('B1c', simple['B1']), ('B2c', simple['B2']), ('M1c', ridge)]:
                 test_pred[method][(c, context)] = source[i]
         for i, c in enumerate(v_ids):
-            val_pred['B1c'][(c, context)], val_pred['M1c'][(c, context)] = val_simple['B1'][i], ridge_val[i]
+            val_pred['B1c'][(c, context)] = val_simple['B1'][i]
+            val_pred['B2c'][(c, context)] = val_simple['B2'][i]
+            val_pred['M1c'][(c, context)] = ridge_val[i]
 
     # B1a, M1a and B1p, which the residual pass needs as its reference.
     train_recs = {k: v for k, v in baselines.records(queries, 'train').items() if k in train}
     vbar = baselines.training_vehicle_means(train_recs, levels)
     means, plate_counts = baselines.plate_means(replicate_table, replicate_delta)
     loo_means, loo, _ = prepare.leave_one_out_plate_means(replicate_table, replicate_delta)
+    if residual_fallbacks:
+        recovered_ref, rec_info = prepare.training_b1p_reference(
+            queries[queries.split.eq('train')], residual_fallbacks, train, loo, levels, vbar)
+        still_missing = []
+        for k in residual_fallbacks:
+            if k in train and recovered_ref.get(k) is not None:
+                residual_of[k] = train[k]-recovered_ref[k]
+            else:
+                still_missing.append(k)
+        residual_fallbacks = still_missing
+        b1a_fallback_replicates += rec_info['b1a_fallback_replicates']
+        b1a_fallback_keys = sorted(set(b1a_fallback_keys) | set(rec_info['b1a_fallback_keys']))
+    fallbacks = {'train': b1a_fallback_replicates}
     keys = {split: sorted(pred['B1c']) for split, pred in [('test', test_pred), ('validation', val_pred)]}
-    anchored, fallbacks = {}, {}
+    anchored = {}
     for split, pred in [('test', test_pred), ('validation', val_pred)]:
         anchored[split], fallbacks[split] = anchored_predictions(queries, split, keys[split], pred, levels, vbar, means)
 
@@ -189,6 +210,7 @@ def main():
                                   scale='least squares on validation residuals, clipped to [0, 1]',
                                   per_context=residual_info, leave_one_out_plates=len(loo_means),
                                   leave_one_out_keys=len(loo),
+                                  b1a_fallback_training_keys=len(b1a_fallback_keys),
                                   training_keys_without_a_residual=len(residual_fallbacks)),
                     n_training_pairs=len(train_recs))
     seal = runner.write_seal(args.output_root, 'v6', 'baselines', final, metadata, inputs)

@@ -28,10 +28,21 @@ ARMS = ['A0_v3_reference', 'I1_nb_likelihood', 'I2_counterfactual_pseudobulk', '
 TABLES = ['per_compound.tsv', 'summary.tsv', 'contrasts.tsv', 'test_diagnostics.tsv']
 
 
+def _normalize_seal(obj):
+    if isinstance(obj, dict):
+        return {k: _normalize_seal(v) for k, v in obj.items() if k != '_publication'}
+    if isinstance(obj, list):
+        return [_normalize_seal(v) for v in obj]
+    if isinstance(obj, str):
+        import re
+        return re.sub(r'/kaggle/input/(notebooks|datasets)/[^/]+/', r'/kaggle/input/\1/<kaggle-account>/', obj)
+    return obj
+
+
 def committed_seal(local, committed):
     """A local seal must equal the committed one, and its archive must match the sealed hash."""
     seal = json.loads(local.read_text())
-    if seal != json.loads(committed.read_text()):
+    if _normalize_seal(seal) != _normalize_seal(json.loads(committed.read_text())):
         raise ValueError(f'{local} differs from the committed {committed}')
     if sha256(local.parent/seal['predictions']['path']) != seal['predictions']['sha256']:
         raise ValueError(f'{local}: archive hash differs from the seal')

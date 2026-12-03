@@ -8,17 +8,21 @@ and the size of the drug term relative to the basal latent of vehicle cells.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 import torch
 import yaml
 
-from drugperturb.v3 import chemcpa, runner
-from drugperturb.v3.cells import load_model_archive
-from drugperturb.v3.descriptors import VEHICLE_ID, compound_table
-from drugperturb.v3.pseudobulk import normalize_counts
-from drugperturb.v4.counterfactual import load_truth
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v3 import chemcpa, runner  # noqa: E402
+from drugperturb.v3.cells import load_model_archive  # noqa: E402
+from drugperturb.v3.descriptors import VEHICLE_ID, compound_table  # noqa: E402
+from drugperturb.v3.pseudobulk import normalize_counts  # noqa: E402
+from drugperturb.v4.counterfactual import load_truth  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTEXT = 'A549_24h_1000nM'

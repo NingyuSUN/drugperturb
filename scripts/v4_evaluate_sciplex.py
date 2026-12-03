@@ -12,7 +12,9 @@ import sys
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from v3_evaluate import by_key, frozen_v1, load_sealed, pooled_bootstrap, read  # noqa: E402
 from v4_fit import ARMS  # noqa: E402
 from drugperturb.evaluation import compound_metrics, paired_scaffold_bootstrap, summarize_compound_metrics  # noqa: E402

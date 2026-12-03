@@ -13,28 +13,33 @@
       "sha256": "e4c2742127117115f156784727e8a8e870ca3fdf5e5460f939748ce7d85151d9"
     },
     "model_cells": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/model_cells.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/model_cells.npz",
       "sha256": "876e8a6eef9467804ebe13598a0adbd44ca0ef3b49174494e5535ab67730ca0d"
     },
     "queries": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/queries.tsv",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/queries.tsv",
       "sha256": "352b7161ede0a3f1f965deb3efe11421bcf7a071c7cf4ab59b6ad206fc8f7d8f"
     },
     "train_truth": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/train_truth.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/train_truth.npz",
       "sha256": "9d5e54c4d02c502a549479e4b8823d3ef31686040756c01d13fb5aa117072920"
     },
     "context_baselines": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/sealed/context_baselines_op3_predictions.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/sealed/context_baselines_op3_predictions.npz",
       "sha256": "af4fe3759da0435058e6c0d6330c2e5a131dbf05ab8fea1202190fccb8432183"
     },
     "context_baselines_seal": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/sealed/context_baselines_op3_seal.json",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/sealed/context_baselines_op3_seal.json",
       "sha256": "c96c61d5649b80797eec9ab78baee047f3915469c92366ab83b524477ea5a7b6"
     }
   },
   "amendment": "A1",
   "definition": "delta baseline + Vbar_train(context) - mean_r V_r(query)",
   "n_training_pairs": 250,
-  "n_vehicle_wells": 189
+  "n_vehicle_wells": 189,
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "5c933e1f05609f6dd107f7814d0b8d9cee6e8db2ba067e9678645e26dd65fc5e",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

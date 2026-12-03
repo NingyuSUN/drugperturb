@@ -13,6 +13,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import sys
 
 import h5py
 import numpy as np
@@ -20,9 +21,12 @@ import pandas as pd
 import yaml
 from scipy import sparse
 
-from drugperturb.v4 import design
-from drugperturb.v4.diagnostics import finite
-from drugperturb.v4.h5io import csr_shape, iter_csr_rows, read_obs, read_var_names
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v4 import design  # noqa: E402
+from drugperturb.v4.diagnostics import finite  # noqa: E402
+from drugperturb.v4.h5io import csr_shape, iter_csr_rows, read_obs, read_var_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_ROLES = ('train', 'validation', 'vehicle')

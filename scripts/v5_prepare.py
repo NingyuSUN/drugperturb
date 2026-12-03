@@ -17,10 +17,13 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from drugperturb.v3.cells import save_model_archive
-from drugperturb.v4.design import log_cpm, select_genes
-from drugperturb.v4.diagnostics import finite
-from drugperturb.v5 import extract, prepare
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v3.cells import save_model_archive  # noqa: E402
+from drugperturb.v4.design import log_cpm, select_genes  # noqa: E402
+from drugperturb.v4.diagnostics import finite  # noqa: E402
+from drugperturb.v5 import extract, prepare  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SHARED = ('units.tsv', 'expected_unit_cells.tsv', 'model_selection.tsv', 'genes.tsv')

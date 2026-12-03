@@ -73,8 +73,13 @@
       123
     ]
   ],
-  "prepared": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared",
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v5-code/drugperturb-src.archive",
+  "prepared": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v5-code/drugperturb-src.archive",
   "code_archive_sha256": "af874d62ddc9f90c3f6f76f4f536d951d96460c17763b4df9a542adfd79917d9",
-  "written_utc": "2026-10-23T09:40:14.158966+00:00"
+  "written_utc": "2026-10-23T09:40:14.158966+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "4d70d8f94406f99454b4dc126b79d5e2a68241b400fb97fb87f49854423bdee1",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

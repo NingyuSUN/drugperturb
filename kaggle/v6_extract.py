@@ -12,7 +12,7 @@ import sys
 import tarfile
 from pathlib import Path
 
-SHARD_START, SHARD_STOP = '__SHARDS__'  # set by kaggle/push.py (default: all 3,388 shards in one part)
+SHARD_START, SHARD_STOP = (0, 3388)  # set by kaggle/push.py (default: all 3,388 shards in one part)
 
 archive = glob.glob('/kaggle/input/**/drugperturb-src.archive', recursive=True)
 assert len(archive) == 1, archive

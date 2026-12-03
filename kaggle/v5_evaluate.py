@@ -24,7 +24,9 @@ def one(pattern):
     return Path(found[0]).parent
 
 
-extraction = one('/kaggle/input/**/extraction/part_*/part_receipt.json').parent
+extractions = sorted({p.rsplit('/', 2)[0] for p in glob.glob('/kaggle/input/**/extraction/part_*/part_receipt.json',
+                                                             recursive=True)})
+assert extractions, 'no extraction part is mounted'
 prepared = one('/kaggle/input/**/prepared/prepare_receipt.json')
 comparators = one('/kaggle/input/**/baselines_v5_seal.json')
 arms = one('/kaggle/input/**/selection_v5.json')
@@ -32,10 +34,13 @@ python = support.environment('core', 'locks/python-cpu.txt', '3.12.14', 'cpu')
 env = support.python_env()
 support.run([python, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/test_v5_evaluate.py',
              'tests/test_v5_selection.py'], log='v5_evaluate_tests.log', env=env)
-support.run([python, 'scripts/v5_evaluate.py', '--extraction-root', extraction, '--prepared', prepared,
+support.run([python, 'scripts/v5_evaluate.py', '--extraction-root', *extractions, '--prepared', prepared,
              '--sealed-root', arms, comparators, '--output-root', support.WORKING/'evaluation'],
             log='v5_evaluate.log', env=env)
-support.write_receipt('v5_evaluate', dict(system=support.system_info(), extraction=str(extraction), prepared=str(prepared),
+support.write_receipt('v5_evaluate', dict(system=support.system_info(),
+                                          extraction=extractions[0] if len(extractions) == 1 else extractions,
+                                          extraction_roots=extractions,
+                                          prepared=str(prepared),
                                           arm_seals=str(arms), comparator_seal=str(comparators), code_archive=archive[0],
                                           code_archive_sha256=support.file_sha256(archive[0])))
 print('v5 evaluation complete')

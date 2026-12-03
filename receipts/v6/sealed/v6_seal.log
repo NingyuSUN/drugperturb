@@ -1,5 +1,5 @@
 # started 2026-10-27T10:47:20.483292+00:00
-# /tmp/venvs/cellmodels/bin/python scripts/v6_seal.py --fit-root /kaggle/input/notebooks/ningyusunny/dp-v6-fit-m1 /kaggle/input/notebooks/ningyusunny/dp-v6-fit-m2 --prepared /kaggle/input/notebooks/ningyusunny/dp-v6-prepare/prepared --output-root /kaggle/working/sealed --arms M1_pseudobulk_raw M2_pseudobulk_residual --seeds 42 123 2026 2027 2028 2029 2030 2031 2032 2033 --protocol /tmp/dp/configs/protocol_v6.yaml
+# /tmp/venvs/cellmodels/bin/python scripts/v6_seal.py --fit-root /kaggle/input/notebooks/<kaggle-account>/dp-v6-fit-m1 /kaggle/input/notebooks/<kaggle-account>/dp-v6-fit-m2 --prepared /kaggle/input/notebooks/<kaggle-account>/dp-v6-prepare/prepared --output-root /kaggle/working/sealed --arms M1_pseudobulk_raw M2_pseudobulk_residual --seeds 42 123 2026 2027 2028 2029 2030 2031 2032 2033 --protocol /tmp/dp/configs/protocol_v6.yaml
 {"arm": "M1_pseudobulk_raw", "validation_direction_accuracy": 0.6848309252904702, "validation_rmse": 0.31474204260203015, "non_collapsed": true}
 {"arm": "M2_pseudobulk_residual", "validation_direction_accuracy": 0.8182434531334659, "validation_rmse": 0.25678193551981676, "non_collapsed": true}
 {

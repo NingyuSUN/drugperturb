@@ -118,9 +118,13 @@ def push_kernel(user, name, smoke, shards=None):
     target.mkdir(parents=True, exist_ok=True)
     text = (ROOT/'kaggle'/spec['file']).read_text()
     if spec['file'] == 'k3_fit.py':
-        text = text.replace("'__METHOD__'", repr(name.split('-')[1])).replace('__SMOKE__', repr(smoke))
+        text = (text.replace("'__METHOD__'", repr(name.split('-')[1]))
+                .replace('SMOKE = None', f'SMOKE = {smoke!r}')
+                .replace('__SMOKE__', repr(smoke)))
     if spec['file'] == 'v4_fit.py':
-        text = text.replace("'__DATASET__'", repr(name.split('-')[-1])).replace('__SMOKE__', repr(smoke))
+        text = (text.replace("'__DATASET__'", repr(name.split('-')[-1]))
+                .replace('SMOKE = None', f'SMOKE = {smoke!r}')
+                .replace('__SMOKE__', repr(smoke)))
     if spec['file'] == 'v5_fit.py':
         text = text.replace("'__PART__'", repr(name.rsplit('-', 1)[1]))
     if spec['file'] == 'v6_fit.py':
@@ -129,7 +133,8 @@ def push_kernel(user, name, smoke, shards=None):
         text = text.replace("'__ARMS__'", repr(V6_ARMS)).replace("'__SEEDS__'", repr(V6_SEEDS))
     if spec['file'] in ('v5_extract.py', 'v6_extract.py'):
         start, stop = map(int, shards.split(':')) if shards else (0, V5_SHARDS)
-        text = text.replace("'__SHARDS__'", repr((start, stop)))
+        text = (text.replace('SHARD_START, SHARD_STOP = (0, 3388)', f'SHARD_START, SHARD_STOP = {(start, stop)!r}')
+                .replace("'__SHARDS__'", repr((start, stop))))
         if shards:
             spec['slug'] = f'{spec["slug"]}-{start}-{stop}'
             target = BUILD/f'{name}-{start}-{stop}'
@@ -153,6 +158,8 @@ def main():
     parser.add_argument('--shards', help='v5-e1 or v6-e1 only: START:STOP shard range pushed as its own kernel')
     parser.add_argument('--dataset', choices=CODE_DATASETS, default='drugperturb-v3-code', help='code dataset to version')
     args = parser.parse_args()
+    if args.what == 'kernel' and args.name is None:
+        parser.error('kernel requires a kernel name')
     user = username()
     if args.what == 'code':
         push_code(user, args.dataset)

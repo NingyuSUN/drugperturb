@@ -177,7 +177,7 @@ def test_the_cheap_report_decides_g8_and_d7_without_any_arm(study):
     # D7 as committed compares each structure-using comparator against chance, not against what it
     # extends, so the two readings can disagree; the report must carry the committed one.
     margins = record['d7_margins_over_chance']
-    assert set(margins) <= set(record['accuracy']) and 'M1r' in margins
+    assert set(margins) <= set(record['accuracy']) and {'M1r', 'B2c'} <= set(margins)
     for name, margin in margins.items():
         assert margin == pytest.approx(record['accuracy'][name]-0.5)
     assert record['d7_fires'] is not any(m > record['d7_margin'] for m in margins.values())
@@ -231,7 +231,11 @@ def test_every_prespecified_secondary_is_reported(study):
     for name in ['every_pair', 'without_small_vehicle_line', 'leave_one_plate_out', 'de_overlap', 'per_context']:
         assert name in secondary, name
     assert secondary['accuracy_k20'], 'the k sensitivity must be reported'
-    assert endpoints['split_noise_floor'] == pytest.approx(0.72)
+    assert endpoints['validation_split_noise_floor'] == pytest.approx(0.72)
+    assert 0.0 <= endpoints['split_noise_floor'] <= 1.0
+    assert endpoints['split_noise_floor'] == pytest.approx(endpoints['test_split_noise_floor']['responders'])
+    assert endpoints['S1_above_chance']['mean_accuracy'] - 0.5 == pytest.approx(
+        endpoints['S1_above_chance']['vs_B0']['point_estimate'])
 
 
 def test_the_per_compound_table_covers_responders_and_every_method(study):

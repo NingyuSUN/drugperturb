@@ -29,8 +29,11 @@ import pyarrow
 import pyarrow.parquet as pq
 import yaml
 
-from drugperturb.v5 import extract as v5_extract
-from drugperturb.v6 import extract
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v5 import extract as v5_extract  # noqa: E402
+from drugperturb.v6 import extract  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MODEL_CELL_SEED = 42  # protocol_v6 model_cells, unchanged from v5

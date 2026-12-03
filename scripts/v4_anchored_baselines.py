@@ -13,7 +13,9 @@ import sys
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 import v4_diagnostics_report as report  # noqa: E402
 from v3_evaluate import by_key, load_sealed  # noqa: E402
 from v4_fit import load_setting  # noqa: E402

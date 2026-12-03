@@ -101,7 +101,7 @@ Result in [default_path_check.json](../receipts/descriptor_gate/default_path_che
 - **Identical:** every prediction array, every training history (except its wall-clock `minutes` column), every seal array, the selection, and all four evaluation tables, byte for byte.
 - **JSON records:** these differ only in wall-clock fields, four input paths and the new keys. `descriptor_scaling` appears in fit records and in the fits inside seals. `descriptor_gate` appears in seals, in the selection and in the selection copy inside `summary.json`.
 
-The run used WSL and `~/venvs/cellmodels` (Python 3.11.16) and took 6 min. `base/` was `git archive 4930620 scripts configs`; `new/` was a copy of this branch's `scripts/` and `configs/`. The command was:
+The run used the isolated `cellmodels` environment (Python 3.11.16) and took 6 min. `base/` was `git archive 4930620 scripts configs`; `new/` was a copy of this branch's `scripts/` and `configs/`. The command was:
 
 ```
 python scripts/v4c_check_default_path.py --base base --new new --work work \

@@ -13,27 +13,27 @@
       "sha256": "c50b1162fc63b5b0f4064449df0b43258a2f1521e3bd012a50d7d6fd3299459d"
     },
     "model_cells": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/model_cells.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/model_cells.npz",
       "sha256": "7213a0879d29587402949d8d26beb080a3a36c90391d22b8586ffae6e32d22f9"
     },
     "queries": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/queries.tsv",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/queries.tsv",
       "sha256": "57ca5f4a5ae5a44d0a1509b7ae9f6a3665e9d0077cd35b52580086c48c66989b"
     },
     "validation_truth": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-prepare/prepared/validation_truth.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-prepare/prepared/validation_truth.npz",
       "sha256": "cbd5436ef29d6fc4f8010fa667314f985a645903179a1010fd93a0e7aa8241e0"
     },
     "fit_s42": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/A0_v3_reference_v5_s42.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/A0_v3_reference_v5_s42.npz",
       "sha256": "9e2dc3f7afa3f81d4e17596e485dfd4014478fe9772c70fa522c780815d30478"
     },
     "fit_s123": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-b/fits/A0_v3_reference_v5_s123.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-b/fits/A0_v3_reference_v5_s123.npz",
       "sha256": "0cc19757c909eec3c2c65805c3b97bb000628d21f915605230a9d2e6ab033477"
     },
     "fit_s2026": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v5-fit-a/fits/A0_v3_reference_v5_s2026.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v5-fit-a/fits/A0_v3_reference_v5_s2026.npz",
       "sha256": "f197865b747e391c6131933db46015f5bacc2733e58b428a437cc02631c5a878"
     }
   },
@@ -854,5 +854,10 @@
       "stopped": "max_epochs",
       "validation_rmse": 0.37842854258336994
     }
-  ]
+  ],
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "9a653a4ae3829681f9906978a5680e92d064d612e0d2fd31b27283e8036c7ea1",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

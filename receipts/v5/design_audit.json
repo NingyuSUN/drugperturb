@@ -460,5 +460,10 @@
     "pyarrow": "26.0.0",
     "rdkit": "2026.09.1"
   },
-  "command": "python scripts/v5_design_audit.py --metadata-dir /home/ningyu/v5meta/349e2a55 --receipt receipts/v5/design_audit.json"
+  "command": "python scripts/v5_design_audit.py --metadata-dir <metadata-dir>/349e2a55 --receipt receipts/v5/design_audit.json",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "ec1fa2fcd0c76d86c8c12525afdd33c702b25448630c5bfa1af5e5924e680847",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

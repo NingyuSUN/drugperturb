@@ -8,14 +8,18 @@ reproduce the committed tables.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 import yaml
 
-from drugperturb.evaluation import compound_metrics, paired_scaffold_bootstrap, summarize_compound_metrics
-from drugperturb.transfer_v2 import alternate_controls, measured_responses, required_wells
-from drugperturb.v3.runner import PROTOCOL_CONTEXTS, sha256
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.evaluation import compound_metrics, paired_scaffold_bootstrap, summarize_compound_metrics  # noqa: E402
+from drugperturb.transfer_v2 import alternate_controls, measured_responses, required_wells  # noqa: E402
+from drugperturb.v3.runner import PROTOCOL_CONTEXTS, sha256  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 V1_METHODS = ['B0', 'B1', 'B2', 'M1', 'M2', 'M3']

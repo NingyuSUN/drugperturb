@@ -8,7 +8,7 @@
     "development_diagnostics": "a9d4bbe83da858b542682733ff851f3a40b65038",
     "container_replay": "ccbb7594cf0b49f98036628d16036a15ed208cd9"
   },
-  "scope": "Original scientific results retained. Publication metadata and historical software evidence use descriptive execution labels. No real-data training or model selection was repeated.",
+  "scope": "Original v1 scientific results retained. Maps the 125 v1 snapshot files (0821fd31affabb38b3a08e29d0f9781788518b9a) to their current public repository bytes; full v1-v6 repository file hashes are bound in receipts/publication_integrity.json.",
   "self_reference_exclusions": [
     "manifests/publication_manifest.json",
     "receipts/publication_integrity.json"
@@ -16,8 +16,8 @@
   "renamed_file_identity": "Renamed entries retain their untouched original SHA256 under the public filename.",
   "omitted_source_file_count": 2,
   "summary": {
-    "unchanged": 90,
-    "modified": 27,
+    "unchanged": 88,
+    "modified": 29,
     "added": 4,
     "renamed": 3,
     "renamed_and_modified": 1
@@ -56,7 +56,7 @@
       "classification": "documentation_or_local_usage",
       "status": "modified",
       "original_sha256": "cd5ef33804e15e49777b2d838abd55b067b4fbc8db7527c4e4af3445dbc9e879",
-      "public_sha256": "209559da213573ad43f1b1169dd81df68083cd6a979273da4ebdf1e6bf46bd77"
+      "public_sha256": "666e145f877a93430be425cab685bb9dcd7d9942d3b3aedd5824212efb86d0f5"
     },
     {
       "path": "conf/docker.config",
@@ -124,9 +124,9 @@
     {
       "path": "docs/DATA_CARD.md",
       "classification": "documentation_or_local_usage",
-      "status": "unchanged",
+      "status": "modified",
       "original_sha256": "3a266ecc842af3d5ba9ce4180a9d6a7092b8cddc22215aa2330b84f35aab77c2",
-      "public_sha256": "3a266ecc842af3d5ba9ce4180a9d6a7092b8cddc22215aa2330b84f35aab77c2"
+      "public_sha256": "5d4267ed3fdae4e77f6075892df1ea9b9d5436707489593dfa10dd597cbe1f02"
     },
     {
       "path": "docs/DIAGNOSTICS_METHODS.md",
@@ -147,7 +147,7 @@
       "classification": "documentation_or_local_usage",
       "status": "modified",
       "original_sha256": "4e9f41947a6ed39e2009ce3fb5a0769e5395fa39e657f39d3694c7b525492b2e",
-      "public_sha256": "63968c4b013d5e33699aa0b370a09e44cca55d53604b5a6f36403fb4b439d2c1"
+      "public_sha256": "4b6c3dff70dd59d1eed323428642d438f2341173bbcc365faebc57dee27f7f55"
     },
     {
       "path": "docs/PUBLICATION_PROVENANCE.md",
@@ -187,9 +187,9 @@
     {
       "path": "main.nf",
       "classification": "scientific_or_engineering_artifact",
-      "status": "unchanged",
+      "status": "modified",
       "original_sha256": "6c0f1e6c834ca0056a5140789b2e58c91ea37495ed08200eecaeff1b0714b4a1",
-      "public_sha256": "6c0f1e6c834ca0056a5140789b2e58c91ea37495ed08200eecaeff1b0714b4a1"
+      "public_sha256": "1127f1089bf1e1d0a6490edf8f1f319e1d13b2537fbc50f21d81d87871060579"
     },
     {
       "path": "manifests/chemistry_manifest.tsv",

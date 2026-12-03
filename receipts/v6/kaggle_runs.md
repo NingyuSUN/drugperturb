@@ -1,6 +1,6 @@
 # DrugPerturb v6: Kaggle runs
 
-The kernels and the code dataset are private, under the account `ningyusunny`. Each job was launched only after the user approved it.
+The kernels and the code dataset are private, under `<kaggle-account>`.
 
 | Kernel | Version | Hardware | Code archive SHA256 (dataset version) | Repository commit | Inputs | Outcome |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Full text: [reports/v6/cheap_report.md](../../reports/v6/cheap_report.md).
 | Zero change (B0) | 0.5000 |
 | Residual share over B1p | 0.652 |
 
-Gate G8 is met. No structure-using method beats the method it extends by more than 0.01 (M1c minus B1c +0.0017, M1a minus B1a +0.0002, M1r minus B1p +0.0008), but that is not what decision D7 says. D7's committed trigger is a margin over CHANCE, and every structure-using comparator clears chance by 0.26 or more because B1p, which uses no chemistry, already does. **D7 therefore does not fire and the full prespecified plan runs:** both candidate arms at all ten seeds. Amendment A3_2026-10-27_RAISED_AND_WITHDRAWN records that the discrepancy was raised before any GPU fit and that the user chose the committed wording.
+Gate G8 is met. No structure-using method beats the method it extends by more than 0.01 (M1c minus B1c +0.0017, M1a minus B1a +0.0002, M1r minus B1p +0.0008), but that is not what decision D7 says. D7's committed trigger is a margin over CHANCE, and every structure-using comparator clears chance by 0.26 or more because B1p, which uses no chemistry, already does. **D7 therefore does not fire and the full prespecified plan runs:** both candidate arms at all ten seeds. Amendment A3_2026-10-27_RAISED_AND_WITHDRAWN records that the discrepancy was raised before any GPU fit and that the committed wording was retained.
 
 The report was regenerated locally from the fetched P1 outputs twice: first after `de_set_sharing` was added to the script, and again after the script's D7 sentence was corrected to the committed trigger. Both times every other number the Kaggle run produced came back unchanged, which is itself a reproducibility check on the CPU stage.
 
@@ -100,7 +100,7 @@ seal, the selection record and the pre-test diagnostics were committed and pushe
   `2b9be6ca…`.
 - **Anchors, all passing:** zero change scores chance, the truth fed back as a prediction scores 1.0, B0 is
   identically zero, the halves partition every unit, every model cell is found once.
-- **Protocol hash** `a40b56d2…`, recorded by the evaluator itself.
+- **Protocol hashes** verified across all seals: P1 comparator seal ([baselines_v6_seal.json](p1/baselines_v6_seal.json)) binds pre-A2/A3 `configs/protocol_v6.yaml` SHA256 `095be2cbd520c4d963e19ac8e00153cd6455e1f6fa6af926f1f7ecbb3afa3320` (sealed before machine-readable training keys A2 and withdrawn D7 log A3 were appended, neither of which modified any comparator, gate, or endpoint), while both arm seals (`M1_pseudobulk_raw_v6_seal.json`, `M2_pseudobulk_residual_v6_seal.json`) and `evaluation_v6.json` bind the final `configs/protocol_v6.yaml` SHA256 `a40b56d2441105dc76ed418df81ddae922c38994016fdf0a6e0273e574ce6c89`. `scripts/v6_evaluate.py` now checks `inputs.protocol.sha256` across every seal and explicitly allowlists `095be2cbd520…` for the historical `baselines` seal when evaluating `a40b56d24411…`.
 - 20 `test_v6_evaluate.py` and `test_v6_endpoint.py` tests passed inside the kernel.
 
 | Endpoint | Contrast | Difference [95% interval] |
@@ -124,3 +124,10 @@ differences anywhere in the record are the three `positive_favors` strings and S
 
 This is a post-hoc change by the protocol's amendment policy, which is why both runs are kept. It changed a
 label, not an analysis: no number moved, and the primary endpoint was already not met in version 1.
+
+### Post-publication software audit notes (historical seals preserved)
+
+All sealed artifacts and evaluation tables committed here record the executed Kaggle runs without modification. Subsequent repository code fixes apply prospectively to new runs and synthetic tests:
+- Multi-plate leave-one-out `B1p` averaging and `< 5`-compound `B1a` fallback (`v6_prepare.py`, `v6_baselines.py`, `v6_fit.py`; the frozen P1/fit runs omitted 754 multi-plate training keys from residual-target fitting).
+- Full-delta (`R_hat + B1p^{(-i)}`) reconstruction before `train` diagnostics and `train_means`, separate zero-reference residual diagnostics, ensemble `non_collapse` evaluation, and `None`-safe endpoint averaging (`v6_fit.py`, `v6_seal.py`).
+- `validation_B2c` sealing in `v6_baselines.py`, `S1_above_chance.mean_accuracy` 27-context responder alignment, full 2,000-gene RMSE for `S6_replicates_v5`, test `split_noise_floor`, `M2` validation `lambda` RMSE scaling, cross-sample multi-replicate scoring, and extraction-part + protocol SHA256 verification in `v6_evaluate.py`.

@@ -6,8 +6,13 @@
     "disk_tmp": "Filesystem      Size  Used Avail Use% Mounted on\noverlay         8.0T  7.0T  1.1T  87% /",
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           0          22           0           8          30\nSwap:              0           0           0"
   },
-  "extraction_root": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-extract/extraction",
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v4-code/drugperturb-src.archive",
+  "extraction_root": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-extract/extraction",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v4-code/drugperturb-src.archive",
   "code_archive_sha256": "c9b6fa41bae2dc0a87886b47cc5033a6a62d064c2211ec810a4e70e7ad3d5c75",
-  "written_utc": "2026-10-20T02:06:53.898196+00:00"
+  "written_utc": "2026-10-20T02:06:53.898196+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "a1c27b221f8fae2761d0c12c67e50ca12c62b37ca347a650d57426401405a03f",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

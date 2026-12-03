@@ -9,15 +9,19 @@ these outputs.
 from pathlib import Path
 import argparse
 import json
+import sys
 
 import numpy as np
 import pandas as pd
 from scipy import sparse
 
-from drugperturb.v3.cells import OBS_FIELDS, save_model_archive
-from drugperturb.v3.runner import sha256
-from drugperturb.v4 import design
-from drugperturb.v4.diagnostics import finite
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+from drugperturb.v3.cells import OBS_FIELDS, save_model_archive  # noqa: E402
+from drugperturb.v3.runner import sha256  # noqa: E402
+from drugperturb.v4 import design  # noqa: E402
+from drugperturb.v4.diagnostics import finite  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 

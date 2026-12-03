@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/hero-overview.svg" width="100%" alt="DrugPerturb predicts gene response directions for held-out drugs. On Tahoe-100M v6 responders, chemCPA scored 0.8226 and the plate mean scored 0.8217. The paired gain was +0.0010 (95% CI −0.0007 to +0.0039)." />
+  <img src="docs/assets/hero-overview.svg" width="100%" alt="DrugPerturb predicts gene response directions for held-out drugs. On Tahoe-100M v6 responders, residual chemCPA scored 0.8135 vs 0.8125 for the plate mean macro-averaged across the 27 qualifying contexts (0.8226 vs 0.8217 key-weighted across all 1,323 responder keys). The paired 27-context gain was +0.0010 (95% CI −0.0007 to +0.0039)." />
 </p>
 
 <p align="center">

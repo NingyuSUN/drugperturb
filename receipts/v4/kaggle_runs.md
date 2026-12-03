@@ -1,6 +1,6 @@
 # v4 Kaggle runs
 
-All kernels are private, under the account `ningyusunny`, and use the private code dataset `drugperturb-v4-code`. Each kernel mounts the latest dataset version that exists at run time.
+All kernels are private, under `<kaggle-account>`, and use the private code dataset `drugperturb-v4-code`. Each kernel mounts the latest dataset version that exists at run time.
 
 | Kernel | Version | Hardware | Code archive SHA256 (dataset version) | Repository commit | Inputs | Outcome |
 |---|---|---|---|---|---|---|

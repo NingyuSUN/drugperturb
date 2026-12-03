@@ -18,15 +18,17 @@ import pandas as pd
 import yaml
 from scipy import sparse
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 from v3_evaluate import by_key, load_sealed  # noqa: E402
 from drugperturb.evaluation import compound_metrics, summarize_compound_metrics  # noqa: E402
 from drugperturb.v3.runner import sha256  # noqa: E402
 from drugperturb.v4 import diagnostics  # noqa: E402
-from drugperturb.v5 import prepare  # noqa: E402
+from drugperturb.v5 import extract as v5_extract, prepare  # noqa: E402
 from drugperturb.v5.selection import ARMS  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
 COMPARATORS = ['B0', 'B1c', 'B2c', 'M1c', 'B1a', 'M1a', 'B1p']
 DRAWS, SEED = 10000, 2026
 
@@ -67,7 +69,8 @@ def locate(roots, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--extraction-root', type=Path, required=True, help='directory holding the part_* outputs')
+    parser.add_argument('--extraction-root', type=Path, nargs='+', required=True,
+                        help='directories holding the part_* outputs')
     parser.add_argument('--prepared', type=Path, required=True)
     parser.add_argument('--sealed-root', type=Path, nargs='+', required=True,
                         help='directories holding the arm seals, the selection and the comparator seal')
@@ -96,15 +99,23 @@ def main():
 
     # Test truth, first computed here, for count-eligible test pairs only.
     receipt = json.loads((args.prepared/'prepare_receipt.json').read_text())
-    parts = sorted(p for p in args.extraction_root.rglob('part_*') if (p/'part_receipt.json').exists())
-    if len(parts) != 1:
-        raise ValueError('expected one extraction part')
-    if sha256(parts[0]/'unit_counts.npz') != receipt['inputs'][f'{parts[0].name}/unit_counts.npz']:
-        raise ValueError('extraction unit counts differ from those the preparation read')
-    with np.load(parts[0]/'unit_counts.npz', allow_pickle=False) as z:
-        counts = sparse.csr_matrix((z['data'], z['indices'], z['indptr']), shape=tuple(z['shape']))
-        library, n_cells = z['library'], z['n_cells']
+    parts = sorted({p for root in args.extraction_root for p in root.rglob('part_*')
+                    if (p/'part_receipt.json').exists()})
+    if not parts:
+        raise ValueError('no extraction part found')
+    part_inputs = {f'{part.name}/{p.name}': sha256(p)
+                   for part in parts for p in sorted(part.iterdir()) if p.is_file()}
+    if part_inputs != receipt['inputs']:
+        raise ValueError('extraction part files differ from those the preparation read')
     units = read(parts[0]/'units.tsv')
+    expected = read(parts[0]/'expected_unit_cells.tsv')
+    sel = read(parts[0]/'model_selection.tsv')
+    shards = read(args.manifests/'expression_source.tsv')
+    cap = int(protocol['model_cells']['cap_per_well_and_line'])
+    merged = v5_extract.merge_parts(parts, units, expected_cells=expected.expected_cells.to_numpy(np.int64),
+                                    model_barcodes=sel.barcode.to_numpy(str), cap=cap,
+                                    shard_manifest=shards[shards.role.eq('expression_shard')])
+    counts, library, n_cells = merged['unit_counts'], merged['library'], merged['n_cells']
     compounds, contexts = read(args.manifests/'compounds.tsv'), read(args.manifests/'contexts.tsv')
     pairs = prepare.response_pairs(units, compounds, contexts)
     ids, matrix, unit_library, _ = prepare.with_pooled_vehicles(units, counts, library, n_cells)

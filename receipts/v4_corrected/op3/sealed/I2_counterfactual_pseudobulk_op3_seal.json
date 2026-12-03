@@ -13,15 +13,15 @@
       "sha256": "d94da64ff0cd134ac8a173e790936c6fe4a58a9a763bfea641b0dfe4bfb8a278"
     },
     "model_cells": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/model_cells.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/model_cells.npz",
       "sha256": "876e8a6eef9467804ebe13598a0adbd44ca0ef3b49174494e5535ab67730ca0d"
     },
     "queries": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/queries.tsv",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/queries.tsv",
       "sha256": "352b7161ede0a3f1f965deb3efe11421bcf7a071c7cf4ab59b6ad206fc8f7d8f"
     },
     "validation_truth": {
-      "path": "/kaggle/input/notebooks/ningyusunny/dp-v4-op3-prepare/prepared/validation_truth.npz",
+      "path": "/kaggle/input/notebooks/<kaggle-account>/dp-v4-op3-prepare/prepared/validation_truth.npz",
       "sha256": "97888c95e01335020b487b7d45321e00c8026175b8eec7903bcf4c99665e10d8"
     },
     "fit_s42": {
@@ -523,5 +523,10 @@
     }
   ],
   "analysis": "v4_corrected_posthoc",
-  "descriptor_min_std": 1e-08
+  "descriptor_min_std": 1e-08,
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "59db0c2c7685d71fd0fce3c8065fdf609a8ded0129fc5d1093faf98439f809b4",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

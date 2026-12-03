@@ -57,6 +57,7 @@ def summarize(predicted, truth, reference_means, training_prediction_means=None)
     rmse = np.sqrt(((p-t)**2).mean(axis=1))
     rmse_zero = np.sqrt((t**2).mean(axis=1))
     denominator = (p*p).sum()
+    ref_norm = float(np.linalg.norm(reference, axis=1).mean())
     result = dict(
         n=len(keys), contexts=len({k[1] for k in keys}),
         mean_abs_pred=float(np.abs(p).mean()), mean_abs_true=float(np.abs(t).mean()),
@@ -64,7 +65,7 @@ def summarize(predicted, truth, reference_means, training_prediction_means=None)
         rmse_minus_zero=float((rmse-rmse_zero).mean()),
         mean_gene_pearson_r=float(np.mean([pearson(a, b) for a, b in zip(p, t)])),
         least_squares_scale=float((p*t).sum()/denominator) if denominator > 0 else float('nan'),
-        effect_size_ratio=float(np.linalg.norm(p, axis=1).mean()/np.linalg.norm(reference, axis=1).mean()),
+        effect_size_ratio=float(np.linalg.norm(p, axis=1).mean()/ref_norm) if ref_norm > 0 else float('nan'),
         reference_r=float(np.mean([pearson(a, b) for a, b in zip(reference, t)])))
     if training_prediction_means is not None:
         centre = np.vstack([training_prediction_means[k[1]] for k in keys])

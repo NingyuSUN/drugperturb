@@ -25,7 +25,9 @@ def one(pattern):
     return Path(found[0]).parent
 
 
-extraction = one('/kaggle/input/**/extraction/part_*/part_receipt.json').parent
+extractions = sorted({p.rsplit('/', 2)[0] for p in glob.glob('/kaggle/input/**/extraction/part_*/part_receipt.json',
+                                                             recursive=True)})
+assert extractions, 'no extraction part is mounted'
 prepared = one('/kaggle/input/**/prepared/prepare_receipt.json')
 comparators = one('/kaggle/input/**/sealed/baselines_v6_seal.json')
 arms = one('/kaggle/input/**/selection_v6.json')
@@ -33,11 +35,13 @@ python = support.environment('core', 'locks/python-cpu.txt', '3.12.14', 'cpu')
 env = support.python_env()
 support.run([python, '-m', 'pytest', '-q', '-p', 'no:cacheprovider', 'tests/test_v6_evaluate.py',
              'tests/test_v6_endpoint.py'], log='evaluate_tests.log', env=env)
-support.run([python, 'scripts/v6_evaluate.py', '--extraction-root', extraction, '--prepared', prepared,
+support.run([python, 'scripts/v6_evaluate.py', '--extraction-root', *extractions, '--prepared', prepared,
              '--sealed', arms, comparators, '--output-root', support.WORKING/'evaluation',
              '--manifests', support.CODE/'manifests/v6',
              '--protocol', support.CODE/'configs/protocol_v6.yaml'], log='evaluate.log', env=env)
-support.write_receipt('v6_evaluate', dict(system=support.system_info(), extraction=str(extraction),
+support.write_receipt('v6_evaluate', dict(system=support.system_info(),
+                                          extraction=extractions[0] if len(extractions) == 1 else extractions,
+                                          extraction_roots=extractions,
                                           prepared=str(prepared), arm_seals=str(arms),
                                           comparator_seal=str(comparators), code_archive=archive[0],
                                           code_archive_sha256=support.file_sha256(archive[0])))

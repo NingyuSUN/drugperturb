@@ -7,11 +7,11 @@
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           1           5           0          25          30\nSwap:              0           0           0"
   },
   "fit_roots": [
-    "/kaggle/input/notebooks/ningyusunny/dp-v6-fit-m1",
-    "/kaggle/input/notebooks/ningyusunny/dp-v6-fit-m2"
+    "/kaggle/input/notebooks/<kaggle-account>/dp-v6-fit-m1",
+    "/kaggle/input/notebooks/<kaggle-account>/dp-v6-fit-m2"
   ],
-  "prepared": "/kaggle/input/notebooks/ningyusunny/dp-v6-prepare/prepared",
-  "comparator_seal": "/kaggle/input/notebooks/ningyusunny/dp-v6-prepare/sealed",
+  "prepared": "/kaggle/input/notebooks/<kaggle-account>/dp-v6-prepare/prepared",
+  "comparator_seal": "/kaggle/input/notebooks/<kaggle-account>/dp-v6-prepare/sealed",
   "arms": [
     "M1_pseudobulk_raw",
     "M2_pseudobulk_residual"
@@ -28,7 +28,12 @@
     2032,
     2033
   ],
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v6-code/drugperturb-src.archive",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v6-code/drugperturb-src.archive",
   "code_archive_sha256": "b52e1cfeeefd2d2fad43b89806c6c1a30439079bb72897d30b9cf6c44a4aafbb",
-  "written_utc": "2026-10-27T10:59:32.132174+00:00"
+  "written_utc": "2026-10-27T10:59:32.132174+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "41003a2bf059bf1cac1cfd6cdf0eb2269336d539331f89d21d4545ca269e2654",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

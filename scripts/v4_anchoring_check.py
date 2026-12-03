@@ -4,9 +4,12 @@ Usage: v4_anchoring_check.py PREPARED SEALED_ROOT DATASET (reads validation trut
 import sys
 import numpy as np
 from pathlib import Path
-import v4_fit, v4_diagnostics_report as rep
-from drugperturb.v3 import runner
-from drugperturb.v4 import counterfactual, anchoring, diagnostics
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+import v4_fit, v4_diagnostics_report as rep  # noqa: E402
+from drugperturb.v3 import runner  # noqa: E402
+from drugperturb.v4 import counterfactual, anchoring, diagnostics  # noqa: E402
 prep, sealed, dataset = Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3]
 settings = [s for s, v in counterfactual.SETTINGS.items() if v['dataset'] == dataset]
 for setting in settings:

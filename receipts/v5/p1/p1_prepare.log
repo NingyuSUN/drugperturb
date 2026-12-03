@@ -1,5 +1,5 @@
 # started 2026-10-23T02:39:30.815827+00:00
-# /tmp/venvs/core/bin/python scripts/v5_prepare.py --extraction-root /kaggle/input/notebooks/ningyusunny/dp-v5-extract/extraction --output-root /kaggle/working/prepared
+# /tmp/venvs/core/bin/python scripts/v5_prepare.py --extraction-root /kaggle/input/notebooks/<kaggle-account>/dp-v5-extract/extraction --output-root /kaggle/working/prepared
 {
   "units": 11760,
   "model_cells": 281856,

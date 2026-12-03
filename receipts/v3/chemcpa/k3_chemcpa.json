@@ -7,7 +7,12 @@
     "memory": "total        used        free      shared  buff/cache   available\nMem:              31           1          19           0          11          30\nSwap:              0           0           0"
   },
   "smoke_max_epochs": null,
-  "prepared": "/kaggle/input/notebooks/ningyusunny/dp-v3-prepare/prepared",
-  "code_archive": "/kaggle/input/datasets/ningyusunny/drugperturb-v3-code/drugperturb-src.archive",
-  "written_utc": "2026-10-19T05:01:00.651366+00:00"
+  "prepared": "/kaggle/input/notebooks/<kaggle-account>/dp-v3-prepare/prepared",
+  "code_archive": "/kaggle/input/datasets/<kaggle-account>/drugperturb-v3-code/drugperturb-src.archive",
+  "written_utc": "2026-10-19T05:01:00.651366+00:00",
+  "_publication": {
+    "kind": "sanitized presentation copy",
+    "original_sha256": "b855798d0835ac53d2e40b18b5e3ed699a4304a2104de17de7c7e34d2b4fd0ee",
+    "changes": "Private workstation and account paths replaced with generic labels; all scientific values and artifact hashes retained unchanged."
+  }
 }

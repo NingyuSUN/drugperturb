@@ -29,13 +29,17 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from drugperturb.v3.cells import save_model_archive
-from drugperturb.v4.design import log_cpm, select_genes
-from drugperturb.v4.diagnostics import finite
-from drugperturb.v5 import prepare as v5_prepare
-from drugperturb.v6 import endpoint, extract, prepare
-
 ROOT = Path(__file__).resolve().parents[1]
+for _p in (ROOT/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from drugperturb.v3.cells import save_model_archive  # noqa: E402
+from drugperturb.v4.design import log_cpm, select_genes  # noqa: E402
+from drugperturb.v4.diagnostics import finite  # noqa: E402
+from drugperturb.v5 import baselines as v5_baselines, prepare as v5_prepare  # noqa: E402
+from drugperturb.v6 import endpoint, extract, prepare  # noqa: E402
+
 SHARED = ('units.tsv', 'half_units.tsv', 'expected_half_cells.tsv', 'model_selection.tsv', 'genes.tsv')
 PROTOCOL_STATUS = 'PRESPECIFIED_BEFORE_V6_FITTING'
 
@@ -158,8 +162,17 @@ def main():
     for name, frame in [('replicate_qc', replicate_qc), ('compound_qc', compound_qc), ('context_summary', summary)]:
         frame.to_csv(out/'count_qc'/f'{name}.tsv', sep='\t', index=False)
 
+    vehicles = sorted(units.loc[units.role.eq('vehicle'), 'vehicle_unit'].unique())
+    vehicle_rows = np.asarray([row_of[v] for v in vehicles])
+    vehicle_level_matrix = log_cpm(counts[vehicle_rows][:, selected].toarray(), library[vehicle_rows])
+    levels_map = dict(zip(vehicles, vehicle_level_matrix))
+    np.savez_compressed(out/'vehicle_levels.npz', vehicle_unit=np.asarray(vehicles, str),
+                        level=vehicle_level_matrix,
+                        n_cells=n_cells[vehicle_rows], library=library[vehicle_rows])
+
     # Truth. Training targets use whole units; validation also gets the evaluation half, which its endpoint needs.
     truth_pairs = {}
+    residual_ref_info = dict(b1a_fallback_replicates=0, b1a_fallback_keys=[])
     for split in ['train', 'validation']:
         table, delta = v5_prepare.replicate_deltas(pairs, keys[split], row_of, counts, library, selected)
         whole_means = v5_prepare.key_means(table, delta, keys[split])
@@ -172,10 +185,19 @@ def main():
         if split == 'train':
             np.savez_compressed(out/'train_replicate_deltas.npz',
                                 **{c: table[c].to_numpy(str) for c in table.columns}, delta=delta)
+            train_map = dict(zip(keys[split], whole_means))
+            train_queries = pairs[pairs.split.eq('train')].rename(columns=dict(vehicle_unit='vehicle_Combo'))
+            train_recs = {k: v for k, v in v5_baselines.records(train_queries, 'train').items() if k in train_map}
+            vbar = v5_baselines.training_vehicle_means(train_recs, levels_map)
             means, loo, plate_counts = prepare.leave_one_out_plate_means(table, delta)
-            residual, kept, missing = prepare.residual_targets(
-                keys[split], whole_means, {k: loo.get((k[1], _plate_of(table, k), k[0])) for k in keys[split]})
+            ref_map, residual_ref_info = prepare.training_b1p_reference(
+                pairs[pairs.split.eq('train')], keys[split], train_map, loo, levels_map, vbar)
+            residual, kept, missing = prepare.residual_targets(keys[split], whole_means, ref_map)
+            ref_matrix = np.vstack([ref_map[k] for k in kept]) if kept else np.zeros((0, whole_means.shape[1]))
             np.savez_compressed(out/'train_residual_targets.npz', keys=key_strings(kept), residual=residual,
+                                reference=ref_matrix,
+                                b1a_fallback_keys=key_strings(residual_ref_info['b1a_fallback_keys']),
+                                b1a_fallback_replicates=np.int64(residual_ref_info['b1a_fallback_replicates']),
                                 fallback_keys=key_strings(missing))
             pd.DataFrame([dict(context_id=c, plate=p, compounds=n) for (c, p), n in sorted(plate_counts.items())]
                          ).to_csv(out/'endpoint'/'plate_compounds.tsv', sep='\t', index=False)
@@ -188,11 +210,6 @@ def main():
     queries.to_csv(out/'queries.tsv', sep='\t', index=False)
     (queries[['vehicle_Combo', 'context_id']].drop_duplicates().rename(columns={'vehicle_Combo': 'Combo'})
      .sort_values(['Combo', 'context_id']).to_csv(out/'vehicle_contexts.tsv', sep='\t', index=False))
-    vehicles = sorted(units.loc[units.role.eq('vehicle'), 'vehicle_unit'].unique())
-    rows = np.asarray([row_of[v] for v in vehicles])
-    np.savez_compressed(out/'vehicle_levels.npz', vehicle_unit=np.asarray(vehicles, str),
-                        level=log_cpm(counts[rows][:, selected].toarray(), library[rows]),
-                        n_cells=n_cells[rows], library=library[rows])
 
     model = merged['model']
     cells = pd.DataFrame(dict(barcode=model['barcode'], unit_id=model['unit_id']))
@@ -235,11 +252,10 @@ def main():
                                                      'eligible_test_pairs', 'study_gate_G4', 'checks']}), indent=2))
 
 
-def _plate_of(table, key):
-    """The plate of a key's first replicate; keys with several plates fall back on the residual reference."""
+def _plates_of(table, key):
+    """Sorted unique replicate plates for ``key``."""
     rows = table[table.compound_id.eq(key[0]) & table.context_id.eq(key[1])]
-    plates = sorted(set(rows.plate))
-    return plates[0] if len(plates) == 1 else None
+    return sorted(set(rows.plate))
 
 
 if __name__ == '__main__':

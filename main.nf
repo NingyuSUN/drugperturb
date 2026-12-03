@@ -87,6 +87,8 @@ workflow {
         if (names.toSet().size() != names.size()) error('Declared inputs require distinct basenames for safe staging')
     }
     def identity
+    if (workflow.containerEngine && !params.container_image)
+        error("Container engine '${workflow.containerEngine}' is active; pass an immutable image ID/digest via --container_image")
     if (params.container_image) {
         if (!(params.container_image.toString() ==~ /(?:sha256:[0-9a-f]{64}|.+@sha256:[0-9a-f]{64})/))
             error('Container profile requires an immutable image ID/digest via --container_image')
@@ -94,10 +96,13 @@ workflow {
     } else {
         def probeArgs=[params.python.toString(),root.resolve('scripts/smoke_pipeline.py').toString(),'--runtime-json']
         if (mode == 'raw') probeArgs.addAll(['--rscript',params.rscript.toString()])
+        def stdout=new StringBuilder()
+        def stderr=new StringBuilder()
         def probe=probeArgs.execute()
+        probe.consumeProcessOutput(stdout, stderr)
         probe.waitFor()
-        if (probe.exitValue()!=0) error("Python runtime probe failed: ${probe.err.text}")
-        identity=probe.in.text.trim()
+        if (probe.exitValue()!=0) error("Python runtime probe failed: ${stderr.toString().trim()}")
+        identity=stdout.toString().trim()
     }
     def settings=JsonOutput.toJson([source_commit:params.source_commit,rscript:params.rscript,
                                   execution_site:params.execution_site,

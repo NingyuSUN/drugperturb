@@ -15,7 +15,7 @@ The study data: 84 test compounds in 77 scaffold groups, 27 gate-passing context
 - **Chemical structure adds nothing.** All three prespecified structure contrasts straddle zero: M1c − B1c +0.0013 [−0.0003, +0.0027], M1a − B1a +0.0000 [−0.0008, +0.0008], M1r − B1p −0.0004 [−0.0011, +0.0003].
 - **What the training target is worth: a lot.** Training chemCPA on the residual over B1p instead of on the raw delta is worth +0.0612 [+0.0490, +0.0750] (S4). It is the largest effect in the study, and it is about the target, not about chemistry.
 - **What it buys: B1p back.** M2's validation residual correlation is about zero (−0.007), so what the residual arm learned is close to "predict no residual", which returns the plate mean.
-- **There is almost nothing left to win.** The split noise floor — the accuracy the measurement reaches against itself — is 0.8232 on validation, and B1p already reaches 0.8217 on the test half. A perfect model has roughly 0.0015 of room above the plate mean.
+- **There is almost nothing left to win.** The split noise floor — the accuracy the measurement reaches against itself — is 0.8232 on validation responders, where B1p already reaches 0.8190, leaving 0.0042 of same-split validation headroom above the plate mean (on the test split, B1p reaches 0.8217 key-weighted across all 1,323 responder keys and 0.8125 macro-averaged across the 27 gate-passing contexts).
 
 **How the study was run.** The protocol was prespecified before any fit. Arm selection used validation compounds only. Every prediction was sealed and hash-verified before the evaluation half's test truth was computed for the first time, and the validation diagnostics and the selection were committed and pushed before the evaluation kernel ran.
 
@@ -59,13 +59,13 @@ S4 is estimable because both candidate arms were fitted at all ten prespecified 
 
 ## Every method
 
-Direction accuracy over each key's own top-50 genes, and restricted RMSE on the same genes. 2,417 keys, of which 1,323 are responders.
+Key-weighted (micro-averaged) direction accuracy across the 1,323 responder keys and all 2,417 eligible test keys (`evaluation/summary.tsv`), plus restricted RMSE on each key's top-50 genes. (Note: the confirmatory and secondary contrasts above macro-average context means equally across the 27 gate-passing contexts, where M2 scores 0.8135 and B1p scores 0.8125 on responders, giving P1 = +0.0010 and S1 = +0.3135 above B0 = 0.5000.)
 
 | Method | Uses structure | Responders | All keys | Restricted RMSE |
 |---|---|---:|---:|---:|
 | M2_pseudobulk_residual (selected arm) | yes | **0.8226** | 0.7591 | **0.6274** |
 | B1p, plate-anchored training mean | no | 0.8217 | 0.7588 | 0.6283 |
-| B1r, Ridge on the residual | no | 0.8212 | 0.7586 | 0.6287 |
+| B1r, context training mean of residuals | no | 0.8212 | 0.7586 | 0.6287 |
 | M1r_unscaled, fingerprint Ridge on the residual | yes | 0.8212 | 0.7584 | 0.6287 |
 | M1r, the same, scaled | yes | 0.8212 | 0.7584 | 0.6287 |
 | B1a, vehicle-anchored training mean | no | 0.7925 | 0.7329 | 0.6529 |
@@ -73,10 +73,10 @@ Direction accuracy over each key's own top-50 genes, and restricted RMSE on the 
 | M1c, contrast fingerprint Ridge | yes | 0.7827 | 0.7198 | 0.6867 |
 | B1c, contrast training mean | no | 0.7813 | 0.7182 | 0.6883 |
 | M1_pseudobulk_raw (the other arm) | yes | 0.7612 | 0.6953 | 0.7250 |
-| B2r, descriptor Ridge on the residual | yes | 0.7432 | 0.6976 | 0.7469 |
-| B2c, descriptor Ridge on the contrast | yes | 0.6663 | 0.6293 | 0.8063 |
+| B2r, Morgan2048 Tanimoto nearest neighbour on the residual | yes | 0.7432 | 0.6976 | 0.7469 |
+| B2c, Morgan2048 Tanimoto nearest neighbour on the contrast | yes | 0.6663 | 0.6293 | 0.8063 |
 | B0, zero change | no | **0.5000** | 0.5000 | 0.8406 |
-| *Split noise floor (validation): the ceiling* | — | *0.8232* | — | — |
+| *Split noise floor (validation responders): the ceiling* | — | *0.8232* | — | — |
 
 The ordering is the same at k = 20 (M2 0.8232, B1p 0.8222) and k = 100 (M2 0.8240, B1p 0.8232), so nothing here depends on the choice of 50 genes.
 
@@ -103,7 +103,7 @@ The ordering is the same at k = 20 (M2 0.8232, B1p 0.8222) and k = 100 (M2 0.824
 
 **It does not show:**
 
-- That a better model could not win. It shows that on this endpoint there is about 0.0015 of room above B1p, measured against a validation-half ceiling. A test-half ceiling was not computed; the floor in the record is the validation figure the seal carried.
+- That a better model could not win. It shows that on this endpoint there is 0.0042 of same-split room above B1p on validation responders (0.8232 validation split noise floor vs 0.8190 validation B1p). A test-half ceiling was not computed in the historical Kaggle evaluation run (added prospectively in `scripts/v6_evaluate.py`); the floor in the committed evaluation record is the validation figure carried from the seal.
 - Anything about absolute dose–response, or cell-type generalization beyond these ten lines, 2,000 frozen genes, log-CPM pseudobulk and a single 24-hour read-out.
 - Anything about which genes move. Direction accuracy on a key's own top-50 genes answers "which way", given the gene set; the overlap figures say no method recovers the gene set.
 - That the halves are as informative as the full data. The S/E split halves the cells behind both the gene choice and the truth, so both are noisier than an unsplit analysis would be — the price of an honest gene choice.
@@ -115,4 +115,5 @@ The ordering is the same at k = 20 (M2 0.8232, B1p 0.8222) and k = 100 (M2 0.824
 - **Every fit record** certifies `test_outcomes_loaded: false` and `evaluation_half_test_delta_loaded: false`; so does the selection record. The seal refuses any fit that does not.
 - **Anchors**, all passing: zero change scores chance, the truth fed back as a prediction scores 1.0, B0 is identically zero, the halves partition every unit, every model cell is found once.
 - **Kernels, versions, code-archive hashes and runtimes:** [receipts/v6/kaggle_runs.md](../../receipts/v6/kaggle_runs.md). 20 GPU fits, 789 T4-minutes; a superseded 3-seed run of M1 is recorded there too and enters nothing. The evaluation ran twice, the second time only to correct a sign label on the two RMSE endpoints; both runs are kept, every estimate is identical, and the per-key and summary tables are byte-identical.
-- **Tests.** 440 CPU tests pass locally and in GitHub CI; 7 `test_v6_cellmodels.py` tests ran inside each GPU kernel and the seal kernel; 20 evaluation and endpoint tests ran inside the evaluation kernel. These validate software, not biology: no test here checks a biological claim.
+- **Tests.** CPU tests and synthetic pipeline runs pass locally and in GitHub CI; 7 `test_v6_cellmodels.py` tests ran inside each GPU kernel and the seal kernel; 20 evaluation and endpoint tests ran inside the evaluation kernel. These validate software, not biology: no test here checks a biological claim.
+- **Post-publication software audit notes (historical seals preserved; prospective code updated).** Subsequent audit identified and fixed in repository code: (1) multi-plate leave-one-out `B1p` averaging and `< 5`-compound `B1a` fallback in `v6_prepare.py`/`v6_baselines.py`/`v6_fit.py` (the frozen historical run omitted 754 of 5,838 multi-plate training keys from residual-target training); (2) reconstructing full-delta training predictions (`R_hat + B1p^{(-i)}`) before computing full-delta `train` diagnostics and `train_means` in `v6_fit.py`/`v6_seal.py` and evaluating `non_collapse` on the seed-averaged ensemble (in the frozen `M2` seal, `seed_averaged.train` compared residual `R_hat` against full-delta `truth` and residual `train_means` inflated `seed_averaged.validation.compound_specific_r`, whereas `endpoint.residual_r` was −0.0075); and (3) exporting `validation_B2c` in `v6_baselines.py`, verifying `protocol` SHA256 across all seals (`095be2cb…` pre-A2/A3 comparator seal vs `a40b56d2…` arm/evaluation protocol), aligning `S1_above_chance.mean_accuracy` to the 27-context responder cohort, scoring full 2,000-gene RMSE for `S6_replicates_v5` (scored on 50-gene restricted `de_rmse` in the frozen run above), computing test `split_noise_floor`, `M2` validation `lambda` RMSE calibration, and cross-sample replicate scoring in `v6_evaluate.py`. All historical sealed artifacts and reported numbers above remain unmodified records of the executed Kaggle runs.

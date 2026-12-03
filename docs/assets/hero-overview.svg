@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="title desc" font-family="Segoe UI, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif">
   <title id="title">DrugPerturb — evaluation pipeline and results</title>
-  <desc id="desc">On Tahoe-100M v6 responders, residual chemCPA scored 0.8226 and the plate-anchored training mean scored 0.8217 for direction accuracy. The paired difference was +0.0010, with a 95% interval from −0.0007 to +0.0039.</desc>
+  <desc id="desc">On Tahoe-100M v6 responders, residual chemCPA scored 0.8135 and the plate-anchored training mean scored 0.8125 macro-averaged across the 27 qualifying contexts (0.8226 vs 0.8217 key-weighted across 1,323 responder keys). The paired 27-context difference was +0.0010, with a 95% interval from −0.0007 to +0.0039.</desc>
   <defs>
     <clipPath id="frame">
       <rect x="1" y="1" width="958" height="458" rx="12"/>
@@ -38,7 +38,7 @@
     <text x="285" y="70" font-size="27" fill="#03522D" font-weight="700">Structure models match simple</text>
     <text x="285" y="101" font-size="27" fill="#03522D" font-weight="700">plate baselines on unseen drugs</text>
     <text x="285" y="132" font-size="16" fill="#575757">Sealed perturbation benchmark on sci-Plex3, OP3 &amp; Tahoe-100M:</text>
-    <text x="285" y="153" font-size="16" fill="#575757">chemCPA 0.8226 vs plate mean 0.8217.</text>
+    <text x="285" y="153" font-size="16" fill="#575757">chemCPA 0.8135 vs plate mean 0.8125 (27-context macro; 0.8226 vs 0.8217 micro).</text>
   </g>
   <g aria-label="Evaluation workflow">
     <path d="M394 201 H490" fill="none" stroke="#212427" stroke-width="1.5" marker-end="url(#arrow)"/>
@@ -80,16 +80,16 @@
       <text x="299" y="424" font-size="13.5" fill="#575757">· no clear lift</text>
     </g>
     <g>
-      <text x="519" y="349" font-size="40" fill="#197A56" font-weight="700">0.8226</text>
+      <text x="519" y="349" font-size="40" fill="#197A56" font-weight="700">0.8135</text>
       <text x="519" y="379" font-size="15.5" fill="#212427" font-weight="700">Residual chemCPA</text>
-      <text x="519" y="405" font-size="13.5" fill="#575757">v6 responder</text>
-      <text x="519" y="424" font-size="13.5" fill="#575757">direction accuracy</text>
+      <text x="519" y="405" font-size="13.5" fill="#575757">27-context macro</text>
+      <text x="519" y="424" font-size="13.5" fill="#575757">(0.8226 key-micro)</text>
     </g>
     <g>
-      <text x="738" y="349" font-size="40" fill="#197A56" font-weight="700">0.8217</text>
+      <text x="738" y="349" font-size="40" fill="#197A56" font-weight="700">0.8125</text>
       <text x="738" y="379" font-size="15.5" fill="#212427" font-weight="700">Plate-anchored mean</text>
-      <text x="738" y="405" font-size="13.5" fill="#575757">v6 responder</text>
-      <text x="738" y="424" font-size="13.5" fill="#575757">direction accuracy</text>
+      <text x="738" y="405" font-size="13.5" fill="#575757">27-context macro</text>
+      <text x="738" y="424" font-size="13.5" fill="#575757">(0.8217 key-micro)</text>
     </g>
   </g>
   <rect x="1" y="1" width="958" height="458" rx="12" fill="none" stroke="#E2E8F0" stroke-width="1.5"/>

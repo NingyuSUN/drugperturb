@@ -13,7 +13,9 @@ import numpy as np
 import pandas as pd
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+for _p in (Path(__file__).resolve().parents[1]/'src', Path(__file__).resolve().parent):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
 import v3_context_baselines as v3  # noqa: E402
 from drugperturb.chemistry import morgan_fingerprint  # noqa: E402
 from drugperturb.response import baseline_predictions  # noqa: E402
