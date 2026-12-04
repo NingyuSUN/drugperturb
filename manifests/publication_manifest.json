@@ -56,7 +56,7 @@
       "classification": "documentation_or_local_usage",
       "status": "modified",
       "original_sha256": "cd5ef33804e15e49777b2d838abd55b067b4fbc8db7527c4e4af3445dbc9e879",
-      "public_sha256": "666e145f877a93430be425cab685bb9dcd7d9942d3b3aedd5824212efb86d0f5"
+      "public_sha256": "def8e5e02d82703c267f55ce1e265cdaf6131e6f22647d011f9caadca496b409"
     },
     {
       "path": "conf/docker.config",
